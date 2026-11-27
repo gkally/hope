@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History | Renewed Hope ₦50,000</title>
+  <meta name="theme-color" content="#0b2b44">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e6f5c'/%3E%3Cstop offset='1' stop-color='%230b2b44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffd966' stroke-width='2.5'/%3E%3Ctext x='32' y='38' font-family='Arial' font-size='20' font-weight='bold' fill='%23ffd966' text-anchor='middle'%3E%E2%82%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
+    body{background:linear-gradient(145deg,#f5f9ff 0%,#e6f0fa 100%);min-height:100vh;padding:1.5rem;display:flex;flex-direction:column;align-items:center}
+    .wrap{max-width:760px;width:100%}
+    .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+    .back{display:inline-flex;align-items:center;gap:8px;color:#1e6f5c;text-decoration:none;font-weight:600;font-size:.92rem;background:#fff;padding:.5rem .9rem;border-radius:50px;border:1px solid #e3eef5;box-shadow:0 8px 18px -12px #0b2b4433}
+    .back:hover{background:#f0f7ff}
+    .logo-small{display:flex;align-items:center;gap:8px;font-weight:800;color:#0b2b44;font-size:.95rem}
+    .logo-small .dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1e6f5c,#0b2b44);display:flex;align-items:center;justify-content:center;color:#ffd966;font-size:.8rem;font-weight:800;border:2px solid #ffd966}
+    .card{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:36px;box-shadow:0 25px 50px -12px rgba(0,20,30,.35),0 0 0 1px rgba(255,255,255,.6) inset;padding:1.8rem;border:1px solid rgba(255,255,255,.7)}
+    h1{font-size:1.7rem;font-weight:800;color:#0b2b44;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+    h1 i{color:#1e6f5c;background:#e2f0e9;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+    .sub{color:#4c6e84;font-size:.9rem;margin:.3rem 0 1.2rem}
+    /* summary */
+    .summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-bottom:1.2rem}
+    .s-box{background:#f9fcff;border:1px solid #e3eef5;border-radius:20px;padding:.9rem 1rem}
+    .s-box .lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#4c6e84;display:flex;align-items:center;gap:5px}
+    .s-box .val{font-size:1.15rem;font-weight:800;margin-top:.25rem}
+    .s-box.credit .val{color:#137333}
+    .s-box.debit .val{color:#b3261e}
+    .s-box.bal .val{color:#0b2b44}
+    /* filters */
+    .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem}
+    .filter{background:#fff;border:1.5px solid #d7e3ec;color:#2d4b63;font-weight:600;font-size:.82rem;padding:.45rem .9rem;border-radius:50px;cursor:pointer;transition:all .15s}
+    .filter:hover{border-color:#1e6f5c;color:#1e6f5c}
+    .filter.active{background:#1e6f5c;border-color:#1e6f5c;color:#fff;box-shadow:0 8px 16px -10px #1e6f5c}
+    /* list */
+    .list{display:flex;flex-direction:column;gap:.75rem}
+    .tx{display:flex;align-items:center;gap:.9rem;background:#fff;border:1px solid #e3eef5;border-radius:20px;padding:.9rem 1rem;box-shadow:0 8px 18px -16px #0b2b4433;transition:all .15s}
+    .tx:hover{transform:translateY(-2px);box-shadow:0 14px 24px -16px #0b2b4455}
+    .tx .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+    .tx .ic.credit{background:#e6f4ea;color:#137333}
+    .tx .ic.debit{background:#fdecea;color:#b3261e}
+    .tx .body{flex:1;min-width:0}
+    .tx .body h4{font-size:.92rem;color:#0b2b44;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tx .body p{font-size:.76rem;color:#4c6e84;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tx .amt{text-align:right;flex-shrink:0}
+    .tx .amt .a{font-weight:800;font-size:.98rem}
+    .tx .amt .a.credit{color:#137333}
+    .tx .amt .a.debit{color:#b3261e}
+    .status{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.18rem .45rem;border-radius:30px;margin-top:.3rem}
+    .status.processing{background:#fff4e0;color:#b26a00;border:1px solid #ffe0a3}
+    .status.completed{background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
+    .status.failed{background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
+    /* empty / loading */
+    .empty,.loading{padding:2.4rem 1rem;text-align:center;color:#4c6e84;font-size:.9rem}
+    .empty i,.loading i{font-size:2rem;color:#b8d0e0;display:block;margin-bottom:.6rem}
+    .spinner{width:34px;height:34px;border:4px solid #e2f0e9;border-top-color:#1e6f5c;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto .7rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .footer{text-align:center;font-size:.78rem;color:#4c6e84;margin:1.4rem 0 .4rem}
+    .footer i{color:#1e6f5c;margin-right:5px}
+    @media(max-width:560px){
+      .card{padding:1.4rem}
+      h1{font-size:1.4rem}
+      .summary{grid-template-columns:1fr 1fr;gap:.6rem}
+      .s-box.bal{grid-column:span 2}
+      .s-box .val{font-size:1rem}
+      .tx .body h4{font-size:.85rem}
+      .tx .amt .a{font-size:.9rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="dashboard.html" class="back"><i class="fas fa-arrow-left"></i> Dashboard</a>
+      <div class="logo-small"><span class="dot">₦</span> Renewed Hope</div>
+    </div>
+
+    <div class="card">
+      <h1><i class="fas fa-history"></i> Transaction History</h1>
+      <p class="sub">All your credits and debits in one place.</p>
+
+      <div class="summary">
+        <div class="s-box credit">
+          <div class="lbl"><i class="fas fa-arrow-down"></i> Total Credit</div>
+          <div class="val" id="totalCredit">₦0.00</div>
+        </div>
+        <div class="s-box debit">
+          <div class="lbl"><i class="fas fa-arrow-up"></i> Total Debit</div>
+          <div class="val" id="totalDebit">₦0.00</div>
+        </div>
+        <div class="s-box bal">
+          <div class="lbl"><i class="fas fa-wallet"></i> Balance</div>
+          <div class="val" id="currentBal">₦0.00</div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all"><i class="fas fa-list"></i> All</button>
+        <button class="filter" data-filter="credit"><i class="fas fa-arrow-down"></i> Credits</button>
+        <button class="filter" data-filter="debit"><i class="fas fa-arrow-up"></i> Debits</button>
+      </div>
+
+      <div class="list" id="txList">
+        <div class="loading"><div class="spinner"></div> Loading your transactions…</div>
+      </div>
+    </div>
+
+    <div class="footer"><i class="fas fa-lock"></i> Secure & transparent · Federal Republic of Nigeria · Renewed Hope</div>
+  </div>
+
+  <script>
+    // guard
+    const rawUser = localStorage.getItem('rh_user');
+    const token = localStorage.getItem('rh_token');
+    if (!rawUser || !token) { window.location.href = 'login.html'; }
+
+    let currentUser = null;
+    try { currentUser = JSON.parse(rawUser); } catch (e) { window.location.href = 'login.html'; }
+    if (!currentUser || !currentUser.id) window.location.href = 'login.html';
+
+    let allTx = [];
+    let activeFilter = 'all';
+
+    const fmt = (n) => '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const dateFmt = (iso) => {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString('en-NG', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch { return iso; }
+    };
+
+    async function loadHistory() {
+      const list = document.getElementById('txList');
+      try {
+        const res = await fetch('/api/transactions?userId=' + encodeURIComponent(currentUser.id), {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+
+        if (!res.ok) throw new Error('failed');
+        const data = await res.json();
+        allTx = data.transactions || [];
+
+        // totals
+        let credit = 0, debit = 0;
+        allTx.forEach(t => {
+          const amt = Number(t.amount || 0);
+          const isCredit = t.type === 'credit' || t.type === 'deposit' || t.type === 'monthly';
+          if (isCredit) credit += amt; else debit += amt;
+        });
+        document.getElementById('totalCredit').textContent = fmt(credit);
+        document.getElementById('totalDebit').textContent = fmt(debit);
+        document.getElementById('currentBal').textContent = fmt(data.balance || 0);
+
+        render();
+      } catch (err) {
+        list.innerHTML = '<div class="empty"><i class="fas fa-circle-exclamation"></i> Unable to load transactions right now.<br><small>Please check your connection and try again.</small></div>';
+      }
+    }
+
+    function render() {
+      const list = document.getElementById('txList');
+      let filtered = allTx.slice();
+      if (activeFilter === 'credit') filtered = filtered.filter(t => t.type === 'credit' || t.type === 'deposit' || t.type === 'monthly');
+      if (activeFilter === 'debit') filtered = filtered.filter(t => !(t.type === 'credit' || t.type === 'deposit' || t.type === 'monthly'));
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty"><i class="fas fa-receipt"></i> No transactions yet.<br><small>Your credits and withdrawals will appear here.</small></div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => {
+        const isCredit = (t.type === 'credit' || t.type === 'deposit' || t.type === 'monthly');
+        const icon = isCredit ? 'fa-arrow-down' : 'fa-arrow-up';
+        const sign = isCredit ? '+' : '−';
+        const title = isCredit
+          ? (t.type === 'monthly' ? 'Monthly Support Credit' : 'Account Credit')
+          : ('Withdrawal' + (t.bankName ? ' • ' + t.bankName : ''));
+        const sub = isCredit
+          ? (t.description || 'Renewed Hope monthly support')
+          : ('To ' + (t.accountNumber || '') + (t.accountName ? ' • ' + t.accountName : ''));
+        const status = t.status || 'completed';
+        return `
+          <div class="tx">
+            <div class="ic ${isCredit ? 'credit' : 'debit'}"><i class="fas ${icon}"></i></div>
+            <div class="body">
+              <h4>${escapeHtml(title)}</h4>
+              <p>${escapeHtml(sub)}</p>
+              <p style="font-size:.7rem;color:#8aa4b8;margin-top:.15rem"><i class="far fa-clock"></i> ${escapeHtml(dateFmt(t.createdAt))}</p>
+            </div>
+            <div class="amt">
+              <div class="a ${isCredit ? 'credit' : 'debit'}">${sign}${fmt(t.amount)}</div>
+              <span class="status ${status}">${escapeHtml(status)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    document.querySelectorAll('.filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    loadHistory();
+  </script>
+</body>
+</html>

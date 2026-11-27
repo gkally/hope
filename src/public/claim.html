@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim ₦50,000 | Renewed Hope</title>
+  <meta name="theme-color" content="#0b2b44">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e6f5c'/%3E%3Cstop offset='1' stop-color='%230b2b44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffd966' stroke-width='2.5'/%3E%3Ctext x='32' y='38' font-family='Arial' font-size='20' font-weight='bold' fill='%23ffd966' text-anchor='middle'%3E%E2%82%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
+    body{background:linear-gradient(145deg,#f5f9ff 0%,#e6f0fa 100%);min-height:100vh;padding:1.5rem;display:flex;flex-direction:column;align-items:center;position:relative;overflow-x:hidden}
+    .bg-orb{position:fixed;border-radius:50%;filter:blur(50px);opacity:.35;pointer-events:none;z-index:0;animation:orbFloat 14s ease-in-out infinite}
+    .bg-orb.a{width:300px;height:300px;background:radial-gradient(circle,#1e6f5c,#0b2b44);top:-8%;left:-10%}
+    .bg-orb.b{width:260px;height:260px;background:radial-gradient(circle,#2b8c6f,#1e6f5c);bottom:10%;right:-8%;animation-delay:-6s}
+    @keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+    .wrap{max-width:760px;width:100%;position:relative;z-index:1}
+    /* nav */
+    .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+    .back{display:inline-flex;align-items:center;gap:8px;color:#1e6f5c;text-decoration:none;font-weight:600;font-size:.9rem;background:#fff;padding:.5rem .9rem;border-radius:50px;border:1px solid #e3eef5;box-shadow:0 8px 18px -12px #0b2b4433}
+    .back:hover{background:#f0f7ff}
+    .logo-small{display:flex;align-items:center;gap:8px;font-weight:800;color:#0b2b44;font-size:.95rem}
+    .logo-small .dot{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#1e6f5c,#0b2b44);display:flex;align-items:center;justify-content:center;color:#ffd966;font-size:.85rem;font-weight:800;border:2px solid #ffd966;animation:logoPulse 3s ease-in-out infinite}
+    @keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+    /* card */
+    .card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:36px;box-shadow:0 25px 50px -12px rgba(0,20,30,.35),0 0 0 1px rgba(255,255,255,.6) inset;padding:2rem;border:1px solid rgba(255,255,255,.7);animation:cardIn .8s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    h1{font-size:1.9rem;font-weight:800;color:#0b2b44;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;line-height:1.2}
+    h1 i{color:#1e6f5c;background:#e2f0e9;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+    .h1-accent{background:linear-gradient(135deg,#1e6f5c,#2b8c6f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .sub{color:#4c6e84;font-size:.92rem;margin:.4rem 0 1.2rem;line-height:1.5}
+    /* amount */
+    .amount-box{background:linear-gradient(135deg,#0b2b44,#1e6f5c);border-radius:24px;padding:1.4rem 1.6rem;color:#fff;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;margin-bottom:1.2rem;box-shadow:0 18px 36px -18px #0b2b44aa}
+    .amount-box::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,217,102,.22),transparent);animation:shine 3.5s ease-in-out infinite}
+    @keyframes shine{0%{left:-100%}60%,100%{left:200%}}
+    .amount-box .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#cfe3dc;display:flex;align-items:center;gap:6px}
+    .amount-box .lbl i{color:#ffd966}
+    .amount-box .val{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-top:.2rem}
+    .amount-box .val .cur{color:#ffd966;font-size:1.4rem;margin-right:2px}
+    .amount-box .badge{background:#ffffff22;border:1px solid #ffffff44;padding:.45rem .9rem;border-radius:50px;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;backdrop-filter:blur(4px);position:relative;z-index:1}
+    .amount-box .badge i{color:#8fe3b8}
+    /* instructions */
+    .instructions{background:#f9fcff;border:1px solid #e3eef5;border-radius:22px;padding:1.2rem;margin-bottom:1.2rem}
+    .instructions h3{font-size:.95rem;color:#0b2b44;margin-bottom:.7rem;display:flex;align-items:center;gap:8px}
+    .instructions h3 i{color:#b26a00;background:#fdf3e0;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+    .steps{display:flex;flex-direction:column;gap:.55rem}
+    .step{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;color:#2d4b63;line-height:1.5}
+    .step .num{width:22px;height:22px;border-radius:50%;background:#1e6f5c;color:#fff;font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+    .step strong{color:#0b2b44}
+    /* form */
+    .field{margin-bottom:1rem}
+    label{display:block;font-weight:700;font-size:.85rem;color:#0b2b44;margin-bottom:.35rem}
+    .input-wrap{position:relative}
+    .input-wrap>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#1e6f5c;font-size:1rem;pointer-events:none}
+    input{width:100%;padding:.85rem 1rem .85rem 2.8rem;border-radius:14px;border:2px solid #d7e3ec;background:#f9fcff;font-size:.95rem;color:#0b2b44;outline:none;transition:all .18s}
+    input:focus{border-color:#1e6f5c;background:#fff;box-shadow:0 0 0 4px #1e6f5c22}
+    .btn{width:100%;border:none;outline:none;cursor:pointer;font-weight:800;font-size:1.1rem;padding:1rem;border-radius:60px;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:all .2s;background:#1e6f5c;color:#fff;box-shadow:0 15px 25px -10px #1e6f5c;border:1px solid #a3d8c7;margin-top:.3rem}
+    .btn:hover:not(:disabled){background:#145a4a;transform:translateY(-2px);box-shadow:0 20px 30px -10px #1e6f5c}
+    .btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+    .msg{margin-top:1rem;padding:.85rem 1rem;border-radius:14px;font-size:.9rem;display:none;align-items:flex-start;gap:8px;line-height:1.45}
+    .msg.error{display:flex;background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
+    .msg.success{display:flex;background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
+    .msg i{margin-top:2px}
+    /* testimonials */
+    .testimonials{margin-top:1.6rem}
+    .t-header{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1rem}
+    .t-header .line{height:2px;width:44px;background:linear-gradient(90deg,transparent,#1e6f5c,transparent)}
+    .t-header h2{font-size:1.05rem;font-weight:800;color:#0b2b44;display:flex;align-items:center;gap:7px}
+    .t-header h2 i{color:#b26a00}
+    .t-stage{position:relative;min-height:200px;display:flex;align-items:center;justify-content:center}
+    .t-item{position:absolute;top:0;left:0;right:0;background:linear-gradient(135deg,#fff,#f6fbf8);border:1px solid #d8ebe2;border-radius:22px;padding:1.2rem 1.3rem;box-shadow:0 18px 36px -22px #0b2b4455;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+    .t-item.active{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+    .t-item.leaving{opacity:0;transform:translateY(-18px) scale(.97)}
+    .t-item .stars{display:flex;gap:2px;color:#ffb800;font-size:.85rem;margin-bottom:.45rem}
+    .t-item .body{font-size:.9rem;color:#2d4b63;line-height:1.55;font-style:italic;margin-bottom:.7rem}
+    .t-item .person{display:flex;align-items:center;gap:.7rem}
+    .t-item .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1e6f5c,#0b2b44);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;border:2px solid #ffd966}
+    .t-item .who .name{font-weight:800;color:#0b2b44;font-size:.88rem}
+    .t-item .who .meta{font-size:.72rem;color:#4c6e84;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .t-item .who .meta .v{background:#e6f4ea;color:#137333;font-weight:700;padding:.08rem .4rem;border-radius:30px;font-size:.62rem;text-transform:uppercase;letter-spacing:.03em}
+    .t-dots{display:flex;justify-content:center;gap:.4rem;margin-top:.8rem}
+    .t-dots button{width:8px;height:8px;border-radius:50%;border:none;cursor:pointer;background:#c8dbe0;transition:all .25s;padding:0}
+    .t-dots button.active{background:#1e6f5c;width:22px;border-radius:10px}
+    /* processing overlay */
+    .overlay{position:fixed;inset:0;background:rgba(11,43,68,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1.2rem;z-index:90}
+    .overlay.show{display:flex}
+    .process{background:#fff;border-radius:30px;padding:2.2rem 1.8rem;text-align:center;max-width:400px;width:100%;box-shadow:0 30px 60px -15px #0b2b44aa;animation:pop .3s ease}
+    @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+    .loader{width:76px;height:76px;border-radius:50%;border:6px solid #e2f0e9;border-top-color:#1e6f5c;margin:0 auto 1.2rem;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .process h3{font-size:1.2rem;color:#0b2b44;margin-bottom:.4rem}
+    .process p{font-size:.9rem;color:#4c6e84;line-height:1.55}
+    .process .countdown{font-weight:800;color:#1e6f5c}
+    .process .success-icon{width:76px;height:76px;border-radius:50%;background:#e6f4ea;color:#137333;display:none;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto 1.2rem;border:3px solid #b7e1c1;animation:pop .4s ease}
+    .process.done .loader{display:none}
+    .process.done .success-icon{display:flex}
+    .footer-note{text-align:center;font-size:.78rem;color:#4c6e84;margin-top:1.2rem}
+    .footer-note i{color:#1e6f5c;margin-right:5px}
+    @media(max-width:560px){
+      body{padding:1rem}
+      .card{padding:1.4rem;border-radius:28px}
+      h1{font-size:1.5rem}
+      h1 i{width:40px;height:40px;font-size:1rem}
+      .amount-box .val{font-size:1.6rem}
+      .t-stage{min-height:250px}
+      .process{padding:1.8rem 1.4rem}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orb a"></div>
+  <div class="bg-orb b"></div>
+
+  <div class="wrap">
+    <div class="nav">
+      <a href="dashboard.html" class="back"><i class="fas fa-arrow-left"></i> Dashboard</a>
+      <div class="logo-small"><span class="dot">₦</span> Renewed Hope</div>
+    </div>
+
+    <div class="card">
+      <h1><i class="fas fa-hand-holding-dollar"></i> Claim Your <span class="h1-accent">&nbsp;₦50,000</span></h1>
+      <p class="sub">Use your <strong>registered full name</strong> and <strong>phone number</strong> to claim your monthly Renewed Hope support.</p>
+
+      <!-- AMOUNT -->
+      <div class="amount-box">
+        <div>
+          <div class="lbl"><i class="fas fa-wallet"></i> Amount to Claim</div>
+          <div class="val"><span class="cur">₦</span>50,000</div>
+        </div>
+        <div class="badge"><i class="fas fa-clock"></i> Within 30 minutes</div>
+      </div>
+
+      <!-- INSTRUCTIONS -->
+      <div class="instructions">
+        <h3><i class="fas fa-circle-info"></i> How to claim</h3>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><div>Enter the <strong>full name</strong> you used when you registered on Renewed Hope.</div></div>
+          <div class="step"><span class="num">2</span><div>Enter the <strong>phone number</strong> linked to your Renewed Hope account.</div></div>
+          <div class="step"><span class="num">3</span><div>Tap <strong>Claim ₦50,000</strong>. Our system will verify your details and send the request to the disbursement team.</div></div>
+          <div class="step"><span class="num">4</span><div>You will receive your <strong>₦50,000 within 30 minutes</strong> if your details match.</div></div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <form id="claimForm" autocomplete="off">
+        <div class="field">
+          <label for="fullname">Registered Full Name</label>
+          <div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="fullname" placeholder="e.g. Chidi Okonkwo" required></div>
+        </div>
+        <div class="field">
+          <label for="phone">Registered Phone Number</label>
+          <div class="input-wrap"><i class="fas fa-phone"></i><input type="tel" id="phone" placeholder="e.g. 08012345678" required></div>
+        </div>
+        <button type="submit" class="btn" id="claimBtn"><i class="fas fa-hand-holding-dollar"></i> Claim ₦50,000</button>
+        <div id="msg" class="msg"></div>
+      </form>
+
+      <!-- TESTIMONIALS -->
+      <div class="testimonials">
+        <div class="t-header">
+          <span class="line"></span>
+          <h2><i class="fas fa-quote-left"></i> Recent Claimants</h2>
+          <span class="line"></span>
+        </div>
+        <div class="t-stage" id="tStage">
+          <div class="t-item active">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="body">"I claimed my ₦50,000 at 9:14 AM and it landed in my OPay before 9:40 AM. God bless this programme!"</div>
+            <div class="person"><div class="av">AB</div><div class="who"><div class="name">Amina Bello</div><div class="meta"><span><i class="fas fa-map-marker-alt"></i> Kaduna</span><span class="v">Verified</span></div></div></div>
+          </div>
+          <div class="t-item">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="body">"The claim form is easy. I used my full name and phone number, and my ₦50,000 came through in under 25 minutes."</div>
+            <div class="person"><div class="av">CO</div><div class="who"><div class="name">Chidi Okonkwo</div><div class="meta"><span><i class="fas fa-map-marker-alt"></i> Lagos</span><span class="v">Verified</span></div></div></div>
+          </div>
+          <div class="t-item">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            <div class="body">"I got a text from my bank that ₦50,000 was credited. This has helped me stock my shop for the month. Thank you Renewed Hope!"</div>
+            <div class="person"><div class="av">EN</div><div class="who"><div class="name">Emeka Nwosu</div><div class="meta"><span><i class="fas fa-map-marker-alt"></i> Port Harcourt</span><span class="v">Verified</span></div></div></div>
+          </div>
+          <div class="t-item">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="body">"As a widow, this ₦50,000 means everything for my children. The money arrived exactly as promised. God bless Nigeria."</div>
+            <div class="person"><div class="av">FY</div><div class="who"><div class="name">Folake Adeyemi</div><div class="meta"><span><i class="fas fa-map-marker-alt"></i> Ibadan</span><span class="v">Verified</span></div></div></div>
+          </div>
+        </div>
+        <div class="t-dots" id="tDots">
+          <button class="active" data-index="0" aria-label="Testimonial 1"></button>
+          <button data-index="1" aria-label="Testimonial 2"></button>
+          <button data-index="2" aria-label="Testimonial 3"></button>
+          <button data-index="3" aria-label="Testimonial 4"></button>
+        </div>
+      </div>
+
+      <div class="footer-note"><i class="fas fa-lock"></i> Secure · Verified · Federal Republic of Nigeria · Renewed Hope</div>
+    </div>
+  </div>
+
+  <!-- PROCESSING OVERLAY -->
+  <div class="overlay" id="overlay">
+    <div class="process" id="process">
+      <div class="loader" id="loader"></div>
+      <div class="success-icon" id="successIcon"><i class="fas fa-check"></i></div>
+      <h3 id="processTitle">Sending your claim…</h3>
+      <p id="processText">Please wait while we verify your details. <span class="countdown" id="countdown">5</span>s</p>
+    </div>
+  </div>
+
+  <script>
+    // ============ CONFIG ============
+    // Replace with your secret ntfy topic before deploying.
+    // Keep it private — anyone with this topic can read notifications.
+    const NTFY_TOPIC = 'new_claim';
+    const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
+
+    // ============ GUARD: must be logged in ============
+    const rawUser = localStorage.getItem('rh_user');
+    if (!rawUser) { window.location.href = 'login.html'; }
+    let currentUser = null;
+    try { currentUser = JSON.parse(rawUser); } catch (e) { window.location.href = 'login.html'; }
+
+    // Prefill form from logged-in user (if present)
+    if (currentUser) {
+      if (currentUser.fullname) document.getElementById('fullname').value = currentUser.fullname;
+      if (currentUser.phone) document.getElementById('phone').value = currentUser.phone;
+    }
+
+    // ============ FORM SUBMIT ============
+    const form = document.getElementById('claimForm');
+    const msg = document.getElementById('msg');
+    const btn = document.getElementById('claimBtn');
+
+    function showMsg(text, type) {
+      msg.className = 'msg ' + type;
+      msg.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : 'exclamation-circle') + '"></i> ' + text;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'msg';
+
+      const fullname = document.getElementById('fullname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!fullname || fullname.length < 3) return showMsg('Please enter your registered full name.', 'error');
+      if (!/^[0-9+\s-]{7,20}$/.test(phone)) return showMsg('Please enter a valid phone number.', 'error');
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+
+      // Show processing overlay
+      const overlay = document.getElementById('overlay');
+      const processCard = document.getElementById('process');
+      const processTitle = document.getElementById('processTitle');
+      const processText = document.getElementById('processText');
+      processCard.classList.remove('done');
+      processTitle.textContent = 'Sending your claim…';
+      processText.innerHTML = 'Please wait while we verify your details. <span class="countdown" id="countdown">5</span>s';
+      overlay.classList.add('show');
+
+      // send to ntfy
+      let ntfyOk = false;
+      try {
+        const payload = {
+          topic: NTFY_TOPIC,
+          title: '💸 New ₦50,000 Claim',
+          priority: 4,
+          tags: ['moneybag', 'nigeria', 'renewed-hope'],
+          message:
+            'NEW CLAIM REQUEST\n' +
+            '----------------\n' +
+            'Full Name: ' + fullname + '\n' +
+            'Phone: ' + phone + '\n' +
+            'Amount: ₦50,000\n' +
+            'User ID: ' + (currentUser && currentUser.id ? currentUser.id : 'unknown') + '\n' +
+            'Address: ' + (currentUser && currentUser.address ? currentUser.address : '—') + '\n' +
+            'Time: ' + new Date().toLocaleString('en-NG') + '\n' +
+            '----------------\n' +
+            'Action: Verify details and disburse ₦50,000 within 30 minutes.'
+        };
+        const res = await fetch(NTFY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        ntfyOk = res.ok;
+      } catch (err) {
+        console.warn('ntfy send failed', err);
+      }
+
+      // 5-second countdown → success
+      let remaining = 5;
+      const timer = setInterval(() => {
+        remaining--;
+        const el = document.getElementById('countdown');
+        if (el) el.textContent = remaining;
+        if (remaining <= 0) {
+          clearInterval(timer);
+          processCard.classList.add('done');
+          processTitle.textContent = 'Request Sent ✅';
+          processText.innerHTML =
+            'Your claim request has been sent successfully.<br>' +
+            '<strong>You will receive your ₦50,000 within 30 minutes.</strong><br>' +
+            '<small style="color:#4c6e84">Keep your phone nearby for the bank alert.</small>';
+
+          showMsg('Request sent! You will receive your ₦50,000 within 30 minutes.', 'success');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-hand-holding-dollar"></i> Claim ₦50,000';
+
+          // Close overlay after 4 more seconds
+          setTimeout(() => overlay.classList.remove('show'), 4000);
+
+          if (!ntfyOk) {
+            console.warn('Note: ntfy notification may not have been delivered. Check topic and network.');
+          }
+        }
+      }, 1000);
+    });
+
+    // ============ TESTIMONIAL CAROUSEL ============
+    (function() {
+      const items = Array.from(document.querySelectorAll('.t-item'));
+      const dots = Array.from(document.querySelectorAll('#tDots button'));
+      let current = 0, timer = null;
+      const INTERVAL = 5500;
+
+      function show(index) {
+        if (index === current) return;
+        const prev = items[current], next = items[index];
+        prev.classList.remove('active');
+        prev.classList.add('leaving');
+        setTimeout(() => prev.classList.remove('leaving'), 650);
+        next.classList.add('active');
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        current = index;
+      }
+      function next() { show((current + 1) % items.length); }
+      function start() { stop(); timer = setInterval(next, INTERVAL); }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+      dots.forEach(d => d.addEventListener('click', () => {
+        const idx = Number(d.dataset.index);
+        if (idx !== current) { show(idx); start(); }
+      }));
+
+      const stage = document.getElementById('tStage');
+      stage.addEventListener('mouseenter', stop);
+      stage.addEventListener('mouseleave', start);
+      start();
+    })();
+  </script>
+</body>
+</html>

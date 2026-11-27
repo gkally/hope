@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Renewed Hope ₦50,000</title>
+  <meta name="theme-color" content="#0b2b44">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b3261e'/%3E%3Cstop offset='1' stop-color='%230b2b44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffd966' stroke-width='2.5'/%3E%3Ctext x='32' y='38' font-family='Arial' font-size='20' font-weight='bold' fill='%23ffd966' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
+    body{background:#f0f4f9;min-height:100vh;color:#0b2b44}
+    /* top bar */
+    .topbar{background:linear-gradient(135deg,#0b2b44,#1e3a5f);color:#fff;padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:0 6px 20px -10px #0b2b44aa;position:sticky;top:0;z-index:40}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand .logo{width:42px;height:42px;border-radius:50%;background:#ffd966;color:#0b2b44;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;border:2px solid #fff3c4}
+    .brand h1{font-size:1.05rem;font-weight:800;letter-spacing:-.01em}
+    .brand span{display:block;font-size:.7rem;color:#b8d0e0;font-weight:500}
+    .top-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+    .admin-chip{background:#ffffff18;border:1px solid #ffffff30;padding:.4rem .8rem;border-radius:50px;font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:6px}
+    .admin-chip i{color:#ffd966}
+    .logout{background:#b3261e;border:none;color:#fff;font-weight:700;font-size:.78rem;padding:.5rem .9rem;border-radius:50px;cursor:pointer;display:flex;align-items:center;gap:6px}
+    .logout:hover{background:#8f1d17}
+    /* main */
+    .main{max-width:1200px;margin:0 auto;padding:1.4rem}
+    /* stat cards */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.4rem}
+    .stat{background:#fff;border-radius:22px;padding:1.1rem 1.2rem;box-shadow:0 10px 24px -18px #0b2b4455;border:1px solid #e3eef5;position:relative;overflow:hidden}
+    .stat .lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#4c6e84;display:flex;align-items:center;gap:6px}
+    .stat .val{font-size:1.6rem;font-weight:800;margin-top:.3rem;color:#0b2b44;letter-spacing:-.02em}
+    .stat .ic{position:absolute;right:1rem;top:1rem;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+    .stat.total .ic{background:#e2f0e9;color:#1e6f5c}
+    .stat.balance .ic{background:#e8f0fb;color:#1e3a5f}
+    .stat.withdraw .ic{background:#fdf3e0;color:#b26a00}
+    .stat.users .ic{background:#fdecea;color:#b3261e}
+    /* tabs */
+    .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+    .tab{background:#fff;border:1.5px solid #d7e3ec;color:#2d4b63;font-weight:700;font-size:.82rem;padding:.55rem 1rem;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
+    .tab:hover{border-color:#1e6f5c;color:#1e6f5c}
+    .tab.active{background:#0b2b44;border-color:#0b2b44;color:#fff;box-shadow:0 10px 20px -12px #0b2b44aa}
+    .tab.active i{color:#ffd966}
+    /* panel */
+    .panel{background:#fff;border-radius:26px;padding:1.4rem;box-shadow:0 14px 30px -22px #0b2b4455;border:1px solid #e3eef5}
+    .panel h2{font-size:1.15rem;color:#0b2b44;margin-bottom:.2rem;display:flex;align-items:center;gap:8px}
+    .panel h2 i{color:#1e6f5c;background:#e2f0e9;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+    .panel .hint{font-size:.82rem;color:#4c6e84;margin-bottom:1rem}
+    /* search */
+    .toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+    .search-wrap{position:relative;flex:1;min-width:200px}
+    .search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8aa4b8;font-size:.9rem}
+    .search-wrap input{width:100%;padding:.7rem 1rem .7rem 2.4rem;border-radius:14px;border:1.5px solid #d7e3ec;background:#f9fcff;font-size:.9rem;outline:none;color:#0b2b44}
+    .search-wrap input:focus{border-color:#1e6f5c;background:#fff;box-shadow:0 0 0 4px #1e6f5c22}
+    .refresh{background:#fff;border:1.5px solid #d7e3ec;color:#1e6f5c;font-weight:700;font-size:.82rem;padding:.6rem .9rem;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .refresh:hover{background:#f0f7ff;border-color:#1e6f5c}
+    /* user cards */
+    .users{display:flex;flex-direction:column;gap:.8rem}
+    .user{background:#f9fcff;border:1px solid #e3eef5;border-radius:20px;padding:1rem 1.1rem;display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;transition:all .15s}
+    .user:hover{border-color:#cfe3dc;box-shadow:0 10px 22px -18px #0b2b4455}
+    .u-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#1e6f5c,#0b2b44);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0}
+    .u-info{flex:1;min-width:180px}
+    .u-info h3{font-size:.98rem;color:#0b2b44;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .u-info h3 .id{font-size:.66rem;background:#e2f0e9;color:#1e6f5c;padding:.15rem .5rem;border-radius:30px;font-weight:700;letter-spacing:.03em}
+    .u-info .meta{font-size:.78rem;color:#4c6e84;margin-top:.18rem;display:flex;flex-wrap:wrap;gap:.8rem}
+    .u-info .meta span{display:inline-flex;align-items:center;gap:5px}
+    .u-info .meta i{color:#1e6f5c;font-size:.72rem}
+    .u-bal{margin-top:.55rem;display:inline-flex;align-items:baseline;gap:.4rem;background:#fff;padding:.35rem .75rem;border-radius:12px;border:1px solid #e3eef5}
+    .u-bal .lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:#8aa4b8;font-weight:700}
+    .u-bal .amt{font-weight:800;color:#0b2b44;font-size:1rem}
+    .u-actions{display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-start}
+    .abtn{border:none;cursor:pointer;font-weight:700;font-size:.75rem;padding:.5rem .8rem;border-radius:12px;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
+    .abtn.credit{background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
+    .abtn.credit:hover{background:#cdeed8}
+    .abtn.debit{background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
+    .abtn.debit:hover{background:#fbd6d2}
+    .abtn.pin{background:#eef5ff;color:#0b2b44;border:1px solid #cfe0f5}
+    .abtn.pin:hover{background:#dbe9ff}
+    .abtn.tx{background:#fdf3e0;color:#b26a00;border:1px solid #ffe0a3}
+    .abtn.tx:hover{background:#fce7bf}
+    .abtn.del{background:#fff;color:#b3261e;border:1px solid #f0c2c0}
+    .abtn.del:hover{background:#fdecea}
+    /* bulk panel */
+    .bulk-card{background:#fffdf5;border:1.5px dashed #ffd966;border-radius:22px;padding:1.2rem;margin-bottom:1.2rem}
+    .bulk-card h3{font-size:.98rem;color:#0b2b44;margin-bottom:.2rem;display:flex;align-items:center;gap:8px}
+    .bulk-card h3 i{color:#b26a00}
+    .bulk-card p{font-size:.8rem;color:#4c6e84;margin-bottom:.9rem}
+    .bulk-row{display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;align-items:end}
+    .bulk-row .field{margin:0}
+    .bulk-row .btn{height:44px;margin:0;padding:0 1.2rem;font-size:.9rem}
+    /* form fields */
+    .field{margin-bottom:1rem}
+    label{display:block;font-weight:700;font-size:.82rem;color:#0b2b44;margin-bottom:.35rem}
+    input,select,textarea{width:100%;padding:.7rem .9rem;border-radius:12px;border:1.5px solid #d7e3ec;background:#f9fcff;font-size:.9rem;color:#0b2b44;outline:none;transition:all .15s}
+    input:focus,select:focus,textarea:focus{border-color:#1e6f5c;background:#fff;box-shadow:0 0 0 4px #1e6f5c22}
+    .btn{width:100%;border:none;cursor:pointer;font-weight:800;font-size:.95rem;padding:.75rem 1.2rem;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;background:#1e6f5c;color:#fff;box-shadow:0 10px 20px -12px #1e6f5c}
+    .btn:hover:not(:disabled){background:#145a4a;transform:translateY(-1px)}
+    .btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+    .btn.red{background:#b3261e;box-shadow:0 10px 20px -12px #b3261e}
+    .btn.red:hover:not(:disabled){background:#8f1d17}
+    .btn.ghost{background:#fff;color:#1e6f5c;border:1.5px solid #1e6f5c;box-shadow:none}
+    .btn.ghost:hover:not(:disabled){background:#f0f7ff}
+    /* modal */
+    .overlay{position:fixed;inset:0;background:rgba(11,43,68,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:90;overflow-y:auto}
+    .overlay.show{display:flex}
+    .modal{background:#fff;width:100%;max-width:440px;border-radius:26px;padding:1.6rem;box-shadow:0 30px 60px -15px #0b2b44aa;position:relative;animation:pop .22s ease;margin:auto}
+    @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+    .modal .close{position:absolute;top:.9rem;right:.9rem;background:#f1f6fa;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;color:#0b2b44;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+    .modal .close:hover{background:#e2ecf3}
+    .modal h2{font-size:1.15rem;color:#0b2b44;margin-bottom:.2rem;display:flex;align-items:center;gap:8px}
+    .modal h2 i{color:#1e6f5c;background:#e2f0e9;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+    .modal .who{background:#f9fcff;border:1px solid #e3eef5;border-radius:12px;padding:.6rem .8rem;font-size:.82rem;color:#2d4b63;margin-bottom:1rem;line-height:1.5}
+    .modal .who strong{color:#0b2b44}
+    .msg{margin-top:.9rem;padding:.7rem .9rem;border-radius:12px;font-size:.85rem;display:none;align-items:flex-start;gap:7px;line-height:1.4}
+    .msg.error{display:flex;background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
+    .msg.success{display:flex;background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
+    .msg.info{display:flex;background:#eef5ff;color:#0b2b44;border:1px solid #cfe0f5}
+    /* tx list in modal */
+    .tx-list{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;margin-top:.6rem}
+    .tx-mini{display:flex;justify-content:space-between;gap:.6rem;background:#f9fcff;border:1px solid #e3eef5;border-radius:12px;padding:.6rem .8rem;font-size:.8rem}
+    .tx-mini .l{flex:1;min-width:0}
+    .tx-mini .l strong{display:block;color:#0b2b44;font-size:.82rem}
+    .tx-mini .l small{color:#8aa4b8;font-size:.7rem}
+    .tx-mini .r{text-align:right;font-weight:800;white-space:nowrap}
+    .tx-mini .r.credit{color:#137333}
+    .tx-mini .r.debit{color:#b3261e}
+    /* misc */
+    .loading{padding:2rem;text-align:center;color:#4c6e84;font-size:.9rem}
+    .spinner{width:30px;height:30px;border:4px solid #e2f0e9;border-top-color:#1e6f5c;border-radius:50%;animation:spin .9s linear infinite;margin:0 auto .6rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .empty{padding:2rem;text-align:center;color:#4c6e84;font-size:.9rem}
+    .empty i{font-size:2rem;color:#b8d0e0;display:block;margin-bottom:.5rem}
+    /* toast */
+    .toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(120%);background:#0b2b44;color:#fff;padding:.85rem 1.3rem;border-radius:14px;font-size:.88rem;font-weight:600;box-shadow:0 18px 34px -12px #0b2b44aa;display:flex;align-items:center;gap:8px;z-index:120;transition:transform .3s ease;max-width:92%}
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    .toast.ok{background:#137333}
+    .toast.err{background:#b3261e}
+    @media(max-width:640px){
+      .main{padding:1rem}
+      .stat .val{font-size:1.3rem}
+      .bulk-row{grid-template-columns:1fr}
+      .u-actions{width:100%}
+      .abtn{flex:1;justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <h1>Admin Panel</h1>
+        <span>Renewed Hope ₦50,000</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="admin-chip"><i class="fas fa-user-shield"></i> Administrator</div>
+      <button class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Exit</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat users">
+        <div class="ic"><i class="fas fa-users"></i></div>
+        <div class="lbl"><i class="fas fa-users"></i> Total Users</div>
+        <div class="val" id="statUsers">—</div>
+      </div>
+      <div class="stat balance">
+        <div class="ic"><i class="fas fa-wallet"></i></div>
+        <div class="lbl"><i class="fas fa-wallet"></i> Total Balance</div>
+        <div class="val" id="statBalance">—</div>
+      </div>
+      <div class="stat total">
+        <div class="ic"><i class="fas fa-arrow-down"></i></div>
+        <div class="lbl"><i class="fas fa-arrow-down"></i> Total Credited</div>
+        <div class="val" id="statCredit">—</div>
+      </div>
+      <div class="stat withdraw">
+        <div class="ic"><i class="fas fa-arrow-up"></i></div>
+        <div class="lbl"><i class="fas fa-arrow-up"></i> Total Withdrawn</div>
+        <div class="val" id="statDebit">—</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="users"><i class="fas fa-users-cog"></i> Manage Users</button>
+      <button class="tab" data-tab="credit"><i class="fas fa-plus-circle"></i> Bulk Credit</button>
+      <button class="tab" data-tab="debit"><i class="fas fa-minus-circle"></i> Bulk Debit</button>
+      <button class="tab" data-tab="transactions"><i class="fas fa-receipt"></i> All Transactions</button>
+    </div>
+
+    <!-- USERS TAB -->
+    <div class="panel" id="tab-users">
+      <h2><i class="fas fa-users-cog"></i> Manage Users</h2>
+      <p class="hint">Credit, debit, reset PIN, view transactions, or delete users.</p>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchUsers" placeholder="Search by name, phone, or user ID…">
+        </div>
+        <button class="refresh" id="refreshUsers"><i class="fas fa-rotate-right"></i> Refresh</button>
+      </div>
+      <div class="users" id="usersList">
+        <div class="loading"><div class="spinner"></div> Loading users…</div>
+      </div>
+    </div>
+
+    <!-- BULK CREDIT TAB -->
+    <div class="panel" id="tab-credit" style="display:none">
+      <h2><i class="fas fa-plus-circle"></i> Bulk Credit</h2>
+      <p class="hint">Credit all users at once (e.g. monthly ₦50,000 disbursement) or a single user by ID.</p>
+      <div class="bulk-card">
+        <h3><i class="fas fa-bolt"></i> Monthly Support Disbursement</h3>
+        <p>Credit every registered user with the monthly support amount in one click.</p>
+        <div class="bulk-row">
+          <div class="field">
+            <label>Amount per user (₦)</label>
+            <input type="number" id="bulkAmount" value="50000" min="1" step="1">
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <input type="text" id="bulkDesc" value="Renewed Hope Monthly Support" maxlength="120">
+          </div>
+          <button class="btn" id="bulkCreditBtn"><i class="fas fa-users"></i> Credit All Users</button>
+        </div>
+      </div>
+      <div class="field" style="max-width:420px">
+        <label>Credit a single user by ID or phone</label>
+        <input type="text" id="singleCreditId" placeholder="User ID (e.g. RH-XXXX) or phone number">
+        <div style="display:flex;gap:.5rem;margin-top:.6rem">
+          <input type="number" id="singleCreditAmount" placeholder="Amount ₦" min="1">
+          <button class="btn" id="singleCreditBtn" style="width:auto;padding:0 1.2rem"><i class="fas fa-plus"></i> Credit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BULK DEBIT TAB -->
+    <div class="panel" id="tab-debit" style="display:none">
+      <h2><i class="fas fa-minus-circle"></i> Bulk Debit</h2>
+      <p class="hint">Debit a single user by ID or phone. Use this for corrections or reversals.</p>
+      <div class="field" style="max-width:420px">
+        <label>User ID or Phone</label>
+        <input type="text" id="singleDebitId" placeholder="User ID (e.g. RH-XXXX) or phone number">
+        <div style="display:flex;gap:.5rem;margin-top:.6rem">
+          <input type="number" id="singleDebitAmount" placeholder="Amount ₦" min="1">
+          <input type="text" id="singleDebitDesc" placeholder="Reason (optional)" style="flex:1">
+          <button class="btn red" id="singleDebitBtn" style="width:auto;padding:0 1.2rem"><i class="fas fa-minus"></i> Debit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS TAB -->
+    <div class="panel" id="tab-transactions" style="display:none">
+      <h2><i class="fas fa-receipt"></i> All Transactions</h2>
+      <p class="hint">Every transaction across all users, newest first.</p>
+      <div class="toolbar">
+        <button class="refresh" id="refreshTx"><i class="fas fa-rotate-right"></i> Refresh</button>
+      </div>
+      <div class="users" id="allTxList">
+        <div class="loading"><div class="spinner"></div> Loading transactions…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic action modal -->
+  <div class="overlay" id="actionOverlay">
+    <div class="modal">
+      <button class="close" id="closeAction"><i class="fas fa-times"></i></button>
+      <h2 id="actionTitle"><i class="fas fa-edit"></i> Action</h2>
+      <div class="who" id="actionWho"></div>
+      <div id="actionBody"></div>
+      <div class="msg" id="actionMsg"></div>
+    </div>
+  </div>
+
+  <!-- Transactions modal -->
+  <div class="overlay" id="txOverlay">
+    <div class="modal">
+      <button class="close" id="closeTx"><i class="fas fa-times"></i></button>
+      <h2><i class="fas fa-receipt"></i> User Transactions</h2>
+      <div class="who" id="txWho"></div>
+      <div class="tx-list" id="txList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastText"></span></div>
+
+  <script>
+    // ===== CONFIG =====
+    const API = ''; // same origin
+    let adminKey = sessionStorage.getItem('rh_admin_key') || '';
+    let allUsers = [];
+    let activeTab = 'users';
+
+    // ===== Guard =====
+    if (!adminKey) {
+      const k = prompt('Enter admin key to access the panel:');
+      if (!k) { window.location.href = 'index.html'; throw new Error('no key'); }
+      adminKey = k;
+      sessionStorage.setItem('rh_admin_key', k);
+    }
+
+    // ===== Helpers =====
+    const fmt = n => '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtShort = n => {
+      n = Number(n || 0);
+      if (n >= 1e9) return '₦' + (n/1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return '₦' + (n/1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '₦' + (n/1e3).toFixed(1) + 'K';
+      return fmt(n);
+    };
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const initials = name => (name || 'U').trim().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
+    const dateFmt = iso => { try { return new Date(iso).toLocaleString('en-NG', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); } catch { return iso; } };
+
+    function toast(msg, type) {
+      const el = document.getElementById('toast');
+      el.className = 'toast show ' + (type || '');
+      document.getElementById('toastText').textContent = msg;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.className = 'toast ' + (type || ''), 2800);
+    }
+
+    async function api(path, opts = {}) {
+      const headers = Object.assign({ 'x-admin-key': adminKey }, opts.headers || {});
+      if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+      const res = await fetch(API + path, Object.assign({}, opts, { headers }));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    // ===== Tabs =====
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        activeTab = t.dataset.tab;
+        ['users','credit','debit','transactions'].forEach(name => {
+          document.getElementById('tab-' + name).style.display = (name === activeTab) ? '' : 'none';
+        });
+        if (activeTab === 'users') loadUsers();
+        if (activeTab === 'transactions') loadAllTransactions();
+      });
+    });
+
+    // ===== Logout =====
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('rh_admin_key');
+      window.location.href = 'index.html';
+    });
+
+    // ===== Load users =====
+    async function loadUsers() {
+      const list = document.getElementById('usersList');
+      list.innerHTML = '<div class="loading"><div class="spinner"></div> Loading users…</div>';
+      try {
+        const data = await api('/api/admin/users');
+        allUsers = data.users || [];
+        document.getElementById('statUsers').textContent = allUsers.length;
+        let totalBal = 0, totalCredit = 0, totalDebit = 0;
+        allUsers.forEach(u => {
+          totalBal += Number(u.balance || 0);
+          (u.transactions || []).forEach(t => {
+            const amt = Number(t.amount || 0);
+            const isCredit = ['credit','deposit','monthly'].includes(t.type);
+            if (isCredit) totalCredit += amt; else totalDebit += amt;
+          });
+        });
+        document.getElementById('statBalance').textContent = fmtShort(totalBal);
+        document.getElementById('statCredit').textContent = fmtShort(totalCredit);
+        document.getElementById('statDebit').textContent = fmtShort(totalDebit);
+        renderUsers();
+      } catch (err) {
+        if (String(err.message).toLowerCase().includes('admin')) {
+          sessionStorage.removeItem('rh_admin_key');
+          alert('Admin key invalid. Redirecting…');
+          window.location.href = 'index.html';
+          return;
+        }
+        list.innerHTML = '<div class="empty"><i class="fas fa-circle-exclamation"></i> ' + esc(err.message) + '</div>';
+      }
+    }
+
+    function renderUsers() {
+      const list = document.getElementById('usersList');
+      const q = (document.getElementById('searchUsers').value || '').toLowerCase().trim();
+      let users = allUsers.slice();
+      if (q) users = users.filter(u =>
+        (u.fullname || '').toLowerCase().includes(q) ||
+        (u.phone || '').toLowerCase().includes(q) ||
+        (u.id || '').toLowerCase().includes(q)
+      );
+      if (!users.length) {
+        list.innerHTML = '<div class="empty"><i class="fas fa-users-slash"></i> No users found.</div>';
+        return;
+      }
+      list.innerHTML = users.map(u => `
+        <div class="user" data-id="${esc(u.id)}">
+          <div class="u-avatar">${esc(initials(u.fullname))}</div>
+          <div class="u-info">
+            <h3>${esc(u.fullname || 'Unnamed')} <span class="id">${esc(u.id)}</span></h3>
+            <div class="meta">
+              <span><i class="fas fa-phone"></i> ${esc(u.phone || '—')}</span>
+              <span><i class="fas fa-map-marker-alt"></i> ${esc((u.address || '—').slice(0,40))}</span>
+            </div>
+            <div class="u-bal"><span class="lbl">Balance</span><span class="amt">${fmt(u.balance)}</span></div>
+          </div>
+          <div class="u-actions">
+            <button class="abtn credit" data-act="credit"><i class="fas fa-plus"></i> Credit</button>
+            <button class="abtn debit" data-act="debit"><i class="fas fa-minus"></i> Debit</button>
+            <button class="abtn pin" data-act="pin"><i class="fas fa-key"></i> PIN</button>
+            <button class="abtn tx" data-act="tx"><i class="fas fa-receipt"></i> Tx</button>
+            <button class="abtn del" data-act="del"><i class="fas fa-trash"></i> Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.user').forEach(el => {
+        const id = el.dataset.id;
+        el.querySelectorAll('.abtn').forEach(b => {
+          b.addEventListener('click', () => {
+            const u = allUsers.find(x => x.id === id);
+            if (!u) return;
+            const act = b.dataset.act;
+            if (act === 'credit') openCreditDebit(u, 'credit');
+            if (act === 'debit') openCreditDebit(u, 'debit');
+            if (act === 'pin') openPinReset(u);
+            if (act === 'tx') openTx(u);
+            if (act === 'del') confirmDelete(u);
+          });
+        });
+      });
+    }
+
+    document.getElementById('searchUsers').addEventListener('input', renderUsers);
+    document.getElementById('refreshUsers').addEventListener('click', loadUsers);
+
+    // ===== Modal helpers =====
+    const overlay = document.getElementById('actionOverlay');
+    const closeAction = document.getElementById('closeAction');
+    closeAction.addEventListener('click', () => overlay.classList.remove('show'));
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
+
+    function setAction(titleIcon, titleText, whoHtml, bodyHtml) {
+      document.getElementById('actionTitle').innerHTML = '<i class="fas ' + titleIcon + '"></i> ' + titleText;
+      document.getElementById('actionWho').innerHTML = whoHtml || '';
+      document.getElementById('actionBody').innerHTML = bodyHtml || '';
+      const m = document.getElementById('actionMsg');
+      m.className = 'msg'; m.innerHTML = '';
+      overlay.classList.add('show');
+    }
+
+    // ===== Credit / Debit modal =====
+    function openCreditDebit(user, mode) {
+      const isCredit = mode === 'credit';
+      setAction(
+        isCredit ? 'fa-plus-circle' : 'fa-minus-circle',
+        isCredit ? 'Credit User' : 'Debit User',
+        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone) + ' · Current balance: <strong>' + fmt(user.balance) + '</strong>',
+        `
+          <div class="field">
+            <label>Amount (₦)</label>
+            <input type="number" id="amt" min="1" step="1" placeholder="e.g. 50000">
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <input type="text" id="desc" value="${isCredit ? 'Manual credit by admin' : 'Manual debit by admin'}" maxlength="120">
+          </div>
+          <button class="btn ${isCredit ? '' : 'red'}" id="doBtn"><i class="fas fa-${isCredit ? 'plus' : 'minus'}"></i> ${isCredit ? 'Credit' : 'Debit'} User</button>
+        `
+      );
+      document.getElementById('doBtn').addEventListener('click', async () => {
+        const amt = Number(document.getElementById('amt').value);
+        const desc = document.getElementById('desc').value.trim();
+        const msgEl = document.getElementById('actionMsg');
+        if (!amt || amt <= 0) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Enter a valid amount.'; return; }
+        if (!isCredit && amt > Number(user.balance || 0)) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> User balance is lower than debit amount.'; return; }
+        const btn = document.getElementById('doBtn');
+        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing…';
+        try {
+          const data = await api('/api/admin/' + (isCredit ? 'credit' : 'debit'), {
+            method: 'POST',
+            body: JSON.stringify({ userId: user.id, amount: amt, description: desc })
+          });
+          msgEl.className = 'msg success';
+          msgEl.innerHTML = '<i class="fas fa-check-circle"></i> ' + (isCredit ? 'Credited' : 'Debited') + ' ' + fmt(amt) + '. New balance: ' + fmt(data.balance);
+          toast((isCredit ? 'Credited ' : 'Debited ') + fmt(amt), 'ok');
+          setTimeout(() => { overlay.classList.remove('show'); loadUsers(); }, 900);
+        } catch (err) {
+          msgEl.className = 'msg error';
+          msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
+          btn.disabled = false; btn.innerHTML = '<i class="fas fa-' + (isCredit ? 'plus' : 'minus') + '"></i> ' + (isCredit ? 'Credit' : 'Debit') + ' User';
+        }
+      });
+    }
+
+    // ===== PIN reset modal =====
+    function openPinReset(user) {
+      setAction(
+        'fa-key',
+        'Change User PIN',
+        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone),
+        `
+          <div class="field">
+            <label>New 6-digit PIN</label>
+            <input type="password" id="newPin" inputmode="numeric" maxlength="6" placeholder="••••••">
+          </div>
+          <div class="field">
+            <label>Confirm New PIN</label>
+            <input type="password" id="newPin2" inputmode="numeric" maxlength="6" placeholder="••••••">
+          </div>
+          <button class="btn" id="doBtn"><i class="fas fa-key"></i> Update PIN</button>
+        `
+      );
+      document.getElementById('newPin').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0,6));
+      document.getElementById('newPin2').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0,6));
+      document.getElementById('doBtn').addEventListener('click', async () => {
+        const p1 = document.getElementById('newPin').value;
+        const p2 = document.getElementById('newPin2').value;
+        const msgEl = document.getElementById('actionMsg');
+        if (!/^\d{6}$/.test(p1)) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> PIN must be exactly 6 digits.'; return; }
+        if (p1 !== p2) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> PINs do not match.'; return; }
+        const btn = document.getElementById('doBtn');
+        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating…';
+        try {
+          await api('/api/admin/reset-pin', {
+            method: 'POST',
+            body: JSON.stringify({ userId: user.id, pin: p1 })
+          });
+          msgEl.className = 'msg success';
+          msgEl.innerHTML = '<i class="fas fa-check-circle"></i> PIN updated successfully for ' + esc(user.fullname) + '.';
+          toast('PIN updated', 'ok');
+          setTimeout(() => overlay.classList.remove('show'), 900);
+        } catch (err) {
+          msgEl.className = 'msg error';
+          msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
+          btn.disabled = false; btn.innerHTML = '<i class="fas fa-key"></i> Update PIN';
+        }
+      });
+    }
+
+    // ===== View transactions modal =====
+    const txOverlay = document.getElementById('txOverlay');
+    document.getElementById('closeTx').addEventListener('click', () => txOverlay.classList.remove('show'));
+    txOverlay.addEventListener('click', e => { if (e.target === txOverlay) txOverlay.classList.remove('show'); });
+
+    function openTx(user) {
+      document.getElementById('txWho').innerHTML = '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone) + ' · Balance: <strong>' + fmt(user.balance) + '</strong>';
+      const list = document.getElementById('txList');
+      const tx = user.transactions || [];
+      if (!tx.length) {
+        list.innerHTML = '<div class="empty"><i class="fas fa-receipt"></i> No transactions yet.</div>';
+      } else {
+        list.innerHTML = tx.map(t => {
+          const isCredit = ['credit','deposit','monthly'].includes(t.type);
+          return `
+            <div class="tx-mini">
+              <div class="l">
+                <strong>${esc(isCredit ? (t.type === 'monthly' ? 'Monthly Support' : 'Credit') : 'Debit/Withdrawal')}</strong>
+                <small>${esc(t.description || t.bankName || '—')} · ${esc(dateFmt(t.createdAt))} · ${esc(t.status || 'completed')}</small>
+              </div>
+              <div class="r ${isCredit ? 'credit' : 'debit'}">${isCredit ? '+' : '−'}${fmt(t.amount)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      txOverlay.classList.add('show');
+    }
+
+    // ===== Delete user =====
+    function confirmDelete(user) {
+      setAction(
+        'fa-trash',
+        'Delete User',
+        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone) + ' · Balance: <strong>' + fmt(user.balance) + '</strong>',
+        `
+          <p style="font-size:.85rem;color:#b3261e;background:#fdecea;border:1px solid #f5c6c2;border-radius:12px;padding:.7rem .9rem;margin-bottom:1rem">
+            <i class="fas fa-triangle-exclamation"></i> This action is permanent. The user and all their transactions will be removed.
+          </p>
+          <button class="btn red" id="doBtn"><i class="fas fa-trash"></i> Yes, Delete User</button>
+        `
+      );
+      document.getElementById('doBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('doBtn');
+        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting…';
+        try {
+          await api('/api/admin/delete-user', {
+            method: 'POST',
+            body: JSON.stringify({ userId: user.id })
+          });
+          toast('User deleted', 'ok');
+          overlay.classList.remove('show');
+          loadUsers();
+        } catch (err) {
+          const msgEl = document.getElementById('actionMsg');
+          msgEl.className = 'msg error';
+          msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
+          btn.disabled = false; btn.innerHTML = '<i class="fas fa-trash"></i> Yes, Delete User';
+        }
+      });
+    }
+
+    // ===== Bulk credit =====
+    document.getElementById('bulkCreditBtn').addEventListener('click', async () => {
+      const amt = Number(document.getElementById('bulkAmount').value);
+      const desc = document.getElementById('bulkDesc').value.trim();
+      if (!amt || amt <= 0) return toast('Enter a valid amount', 'err');
+      if (!confirm('Credit ' + fmt(amt) + ' to ALL users? This cannot be undone.')) return;
+      const btn = document.getElementById('bulkCreditBtn');
+      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Crediting…';
+      try {
+        const data = await api('/api/admin/bulk-credit', {
+          method: 'POST',
+          body: JSON.stringify({ amount: amt, description: desc })
+        });
+        toast('Credited ' + fmt(amt) + ' to ' + data.count + ' users', 'ok');
+        loadUsers();
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-users"></i> Credit All Users';
+      }
+    });
+
+    // ===== Single credit =====
+    document.getElementById('singleCreditBtn').addEventListener('click', async () => {
+      const idRaw = document.getElementById('singleCreditId').value.trim();
+      const amt = Number(document.getElementById('singleCreditAmount').value);
+      if (!idRaw) return toast('Enter user ID or phone', 'err');
+      if (!amt || amt <= 0) return toast('Enter a valid amount', 'err');
+      const btn = document.getElementById('singleCreditBtn');
+      btn.disabled = true;
+      try {
+        const data = await api('/api/admin/credit-by-identifier', {
+          method: 'POST',
+          body: JSON.stringify({ identifier: idRaw, amount: amt, description: 'Manual credit by admin' })
+        });
+        toast('Credited ' + fmt(amt) + ' to ' + data.user.fullname, 'ok');
+        document.getElementById('singleCreditId').value = '';
+        document.getElementById('singleCreditAmount').value = '';
+        loadUsers();
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-plus"></i> Credit';
+      }
+    });
+
+    // ===== Single debit =====
+    document.getElementById('singleDebitBtn').addEventListener('click', async () => {
+      const idRaw = document.getElementById('singleDebitId').value.trim();
+      const amt = Number(document.getElementById('singleDebitAmount').value);
+      const desc = document.getElementById('singleDebitDesc').value.trim() || 'Manual debit by admin';
+      if (!idRaw) return toast('Enter user ID or phone', 'err');
+      if (!amt || amt <= 0) return toast('Enter a valid amount', 'err');
+      const btn = document.getElementById('singleDebitBtn');
+      btn.disabled = true;
+      try {
+        const data = await api('/api/admin/debit-by-identifier', {
+          method: 'POST',
+          body: JSON.stringify({ identifier: idRaw, amount: amt, description: desc })
+        });
+        toast('Debited ' + fmt(amt) + ' from ' + data.user.fullname, 'ok');
+        document.getElementById('singleDebitId').value = '';
+        document.getElementById('singleDebitAmount').value = '';
+        document.getElementById('singleDebitDesc').value = '';
+        loadUsers();
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-minus"></i> Debit';
+      }
+    });
+
+    // ===== All transactions =====
+    async function loadAllTransactions() {
+      const list = document.getElementById('allTxList');
+      list.innerHTML = '<div class="loading"><div class="spinner"></div> Loading transactions…</div>';
+      try {
+        const data = await api('/api/admin/transactions');
+        const tx = data.transactions || [];
+        if (!tx.length) {
+          list.innerHTML = '<div class="empty"><i class="fas fa-receipt"></i> No transactions yet.</div>';
+          return;
+        }
+        list.innerHTML = tx.map(t => {
+          const isCredit = ['credit','deposit','monthly'].includes(t.type);
+          return `
+            <div class="tx-mini" style="padding:.8rem 1rem">
+              <div class="l">
+                <strong>${esc(t.userName || 'Unknown')} · ${esc(t.userId || '')}</strong>
+                <small>${esc(isCredit ? 'Credit' : 'Debit')} · ${esc(t.description || t.bankName || '—')} · ${esc(dateFmt(t.createdAt))} · ${esc(t.status || 'completed')}</small>
+              </div>
+              <div class="r ${isCredit ? 'credit' : 'debit'}">${isCredit ? '+' : '−'}${fmt(t.amount)}</div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        list.innerHTML = '<div class="empty"><i class="fas fa-circle-exclamation"></i> ' + esc(err.message) + '</div>';
+      }
+    }
+    document.getElementById('refreshTx').addEventListener('click', loadAllTransactions);
+
+    // ===== init =====
+    loadUsers();
+  </script>
+</body>
+</html>

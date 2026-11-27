@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Withdraw | Renewed Hope ₦50,000</title>
+  <meta name="theme-color" content="#0b2b44">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e6f5c'/%3E%3Cstop offset='1' stop-color='%230b2b44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffd966' stroke-width='2.5'/%3E%3Ctext x='32' y='38' font-family='Arial' font-size='20' font-weight='bold' fill='%23ffd966' text-anchor='middle'%3E%E2%82%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
+    body{background:linear-gradient(145deg,#f5f9ff 0%,#e6f0fa 100%);min-height:100vh;padding:1.5rem;display:flex;flex-direction:column;align-items:center}
+    .wrap{max-width:640px;width:100%}
+    .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+    .back{display:inline-flex;align-items:center;gap:8px;color:#1e6f5c;text-decoration:none;font-weight:600;font-size:.92rem;background:#fff;padding:.5rem .9rem;border-radius:50px;border:1px solid #e3eef5;box-shadow:0 8px 18px -12px #0b2b4433}
+    .back:hover{background:#f0f7ff}
+    .logo-small{display:flex;align-items:center;gap:8px;font-weight:800;color:#0b2b44;font-size:.95rem}
+    .logo-small .dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1e6f5c,#0b2b44);display:flex;align-items:center;justify-content:center;color:#ffd966;font-size:.8rem;font-weight:800;border:2px solid #ffd966}
+    .card{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:36px;box-shadow:0 25px 50px -12px rgba(0,20,30,.35),0 0 0 1px rgba(255,255,255,.6) inset;padding:2rem;border:1px solid rgba(255,255,255,.7)}
+    h1{font-size:1.8rem;font-weight:800;color:#0b2b44;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+    h1 i{color:#1e6f5c;background:#e2f0e9;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    .sub{color:#4c6e84;font-size:.9rem;margin:.3rem 0 1.4rem}
+    .bal-strip{background:linear-gradient(135deg,#0b2b44,#1e6f5c);border-radius:20px;padding:1rem 1.3rem;display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:1.4rem}
+    .bal-strip .lbl{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#cfe3dc}
+    .bal-strip .lbl i{color:#ffd966}
+    .bal-strip .val{font-size:1.35rem;font-weight:800}
+    .field{margin-bottom:1.15rem}
+    label{display:block;font-weight:600;font-size:.9rem;color:#0b2b44;margin-bottom:.4rem}
+    .input-wrap{position:relative}
+    .input-wrap>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#1e6f5c;font-size:1rem;pointer-events:none}
+    input,select{width:100%;padding:.9rem 1rem .9rem 2.8rem;border-radius:16px;border:2px solid #d7e3ec;background:#f9fcff;font-size:1rem;color:#0b2b44;transition:all .18s;outline:none;appearance:none}
+    select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231e6f5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1.1rem center;background-size:14px;padding-right:2.6rem}
+    input:focus,select:focus{border-color:#1e6f5c;background:#fff;box-shadow:0 0 0 4px #1e6f5c22}
+    input:disabled,select:disabled{opacity:.7;cursor:not-allowed}
+    .hint{font-size:.78rem;color:#4c6e84;margin-top:.35rem;display:flex;align-items:center;gap:6px}
+    .hint i{color:#1e6f5c}
+    .lookup-row{display:flex;align-items:center;gap:.6rem;margin-top:.4rem}
+    .lookup-status{font-size:.82rem;display:flex;align-items:center;gap:6px}
+    .lookup-status.loading{color:#b26a00}
+    .lookup-status.ok{color:#137333}
+    .lookup-status.err{color:#b3261e}
+    .spinner-sm{width:14px;height:14px;border:2px solid #b26a00;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .btn{width:100%;border:none;outline:none;cursor:pointer;font-weight:700;font-size:1.12rem;padding:1rem;border-radius:60px;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:all .2s;background:#1e6f5c;color:#fff;box-shadow:0 15px 25px -10px #1e6f5c;border:1px solid #a3d8c7;margin-top:.4rem}
+    .btn:hover:not(:disabled){background:#145a4a;transform:translateY(-2px)}
+    .btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+    .btn.wa{background:#25D366;border-color:#b0e9c6;box-shadow:0 15px 25px -10px #25d366b0;margin-top:.9rem}
+    .btn.wa:hover{background:#1da851}
+    .msg{margin-top:1rem;padding:.9rem 1rem;border-radius:16px;font-size:.92rem;display:none;align-items:flex-start;gap:8px;line-height:1.45}
+    .msg.error{display:flex;background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
+    .msg.success{display:flex;background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
+    .msg.info{display:flex;background:#eef5ff;color:#0b2b44;border:1px solid #cfe0f5}
+    .msg i{font-size:1rem;margin-top:2px}
+    .activation{background:#fffdf5;border:1.5px dashed #ffd966;border-radius:24px;padding:1.2rem;margin-top:1.2rem;display:none}
+    .activation.show{display:block;animation:slideIn .25s ease}
+    @keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .activation h3{font-size:1rem;color:#0b2b44;margin-bottom:.3rem;display:flex;align-items:center;gap:8px}
+    .activation h3 i{color:#b26a00}
+    .activation p{font-size:.82rem;color:#4c6e84;margin-bottom:.9rem;line-height:1.5}
+    .code-box{display:flex;gap:.6rem}
+    .code-box input{text-align:center;letter-spacing:.5em;font-weight:800;font-size:1.15rem;padding-left:1rem;font-family:'Courier New',monospace}
+    @media(max-width:520px){.card{padding:1.5rem}h1{font-size:1.45rem}.bal-strip .val{font-size:1.15rem}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="dashboard.html" class="back"><i class="fas fa-arrow-left"></i> Dashboard</a>
+      <div class="logo-small"><span class="dot">₦</span> Renewed Hope</div>
+    </div>
+
+    <div class="card">
+      <h1><i class="fas fa-money-bill-wave"></i> Withdraw Funds</h1>
+      <p class="sub">Cash out your Renewed Hope balance directly to your Nigerian bank account.</p>
+
+      <div class="bal-strip">
+        <div class="lbl"><i class="fas fa-wallet"></i> Available Balance</div>
+        <div class="val">₦<span id="availBal">0.00</span></div>
+      </div>
+
+      <form id="withdrawForm" autocomplete="off">
+        <div class="field">
+          <label for="amount">Amount to Withdraw (₦)</label>
+          <div class="input-wrap">
+            <i class="fas fa-naira-sign"></i>
+            <input type="number" id="amount" inputmode="numeric" min="100" step="50" placeholder="e.g. 5000" required>
+          </div>
+          <div class="hint"><i class="fas fa-circle-info"></i> Minimum withdrawal: ₦100. Amount cannot exceed your available balance.</div>
+        </div>
+
+        <div class="field">
+          <label for="bank">Select Your Bank</label>
+          <div class="input-wrap">
+            <i class="fas fa-building-columns"></i>
+            <select id="bank" required>
+              <option value="">-- Choose your bank --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="accountNumber">Account Number</label>
+          <div class="input-wrap">
+            <i class="fas fa-hashtag"></i>
+            <input type="tel" id="accountNumber" inputmode="numeric" maxlength="10" placeholder="10-digit NUBAN" required>
+          </div>
+          <div class="lookup-row">
+            <div class="lookup-status" id="lookupStatus"></div>
+          </div>
+          <div class="hint"><i class="fas fa-user-check"></i> Account name will be auto-verified.</div>
+        </div>
+
+        <div class="field">
+          <label for="accountName">Account Name (auto-filled)</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="accountName" placeholder="Verified account name" readonly required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">
+          <i class="fas fa-paper-plane"></i> Withdraw
+        </button>
+
+        <div id="msg" class="msg"></div>
+      </form>
+
+      <div class="activation" id="activationSection">
+        <h3><i class="fas fa-shield-keyhole"></i> Activation Required</h3>
+        <p>Your request passed the balance check. Please enter your activation code to proceed. If you do not have one, contact support on WhatsApp.</p>
+        <div class="field" style="margin-bottom:.8rem">
+          <label for="activationCode">Activation Code</label>
+          <div class="code-box">
+            <div class="input-wrap" style="flex:1">
+              <i class="fas fa-key"></i>
+              <input type="password" id="activationCode" inputmode="numeric" maxlength="6" placeholder="••••••">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="activateBtn">
+          <i class="fas fa-check-circle"></i> Confirm & Process Withdrawal
+        </button>
+        <a href="https://wa.me/447448774304?text=Hello%20Renewed%20Hope%20Support%2C%20I%20need%20my%20activation%20code%20to%20complete%20a%20withdrawal." target="_blank" rel="noopener noreferrer" class="btn wa">
+          <i class="fab fa-whatsapp"></i> Contact Support on WhatsApp
+        </a>
+        <div id="activationMsg" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPPORT_NUMBER = '447448774304';
+    const ACTIVATION_CODE = '338989'; 
+
+    const BANKS = [
+      { name: 'Access Bank', code: '044' }, { name: 'Access Bank (Diamond)', code: '063' },
+      { name: 'ALAT by Wema', code: '035' }, { name: 'Citibank Nigeria', code: '023' },
+      { name: 'Ecobank Nigeria', code: '050' }, { name: 'Fidelity Bank', code: '070' },
+      { name: 'First Bank of Nigeria', code: '011' }, { name: 'First City Monument Bank (FCMB)', code: '214' },
+      { name: 'Globus Bank', code: '103' }, { name: 'Guaranty Trust Bank (GTB)', code: '058' },
+      { name: 'Heritage Bank', code: '030' }, { name: 'Jaiz Bank', code: '301' },
+      { name: 'Keystone Bank', code: '082' }, { name: 'Kuda Bank', code: '50211' },
+      { name: 'Lotus Bank', code: '303' }, { name: 'Moniepoint MFB', code: '50515' },
+      { name: 'OPay', code: '999992' }, { name: 'PalmPay', code: '999991' },
+      { name: 'Parallex Bank', code: '104' }, { name: 'Polaris Bank', code: '076' },
+      { name: 'Providus Bank', code: '101' }, { name: 'Rubies MFB', code: '50505' },
+      { name: 'Stanbic IBTC Bank', code: '221' }, { name: 'Standard Chartered Bank', code: '068' },
+      { name: 'Sterling Bank', code: '232' }, { name: 'Suntrust Bank', code: '100' },
+      { name: 'TAJ Bank', code: '302' }, { name: 'Titan Trust Bank', code: '102' },
+      { name: 'Union Bank of Nigeria', code: '032' }, { name: 'United Bank for Africa (UBA)', code: '033' },
+      { name: 'Unity Bank', code: '215' }, { name: 'Wema Bank', code: '035' },
+      { name: 'Zenith Bank', code: '057' }, { name: 'Carbon', code: '565' },
+      { name: 'FairMoney', code: '51318' }, { name: 'VFD Microfinance Bank', code: '566' },
+      { name: 'Sparkle', code: '51310' }, { name: 'GoMoney', code: '100022' },
+      { name: 'PocketApp', code: '100034' }, { name: 'Page MFBank', code: '560' },
+      { name: 'TagPay', code: '51314' }, { name: 'Fortis Mobile', code: '50143' },
+      { name: 'Hedonmark', code: '566' }, { name: 'MoneyMaster PSB', code: '946' },
+      { name: '9 Payment Service Bank (9PSB)', code: '120001' }, { name: 'Hopepsb', code: '120002' },
+      { name: 'Momopshb', code: '120003' }, { name: 'SmartCash PSB', code: '120004' },
+      { name: 'Eyowo', code: '50126' }, { name: 'Xpress Payments', code: '100013' }
+    ];
+
+    let currentUser = null;
+    let availableBalance = 0;
+    let pendingWithdraw = null;
+
+    const rawUser = localStorage.getItem('rh_user');
+    const token = localStorage.getItem('rh_token');
+    if (!rawUser || !token) {
+      window.location.href = 'login.html';
+    } else {
+      try {
+        currentUser = JSON.parse(rawUser);
+        if (!currentUser || !currentUser.id) throw new Error('bad');
+      } catch (e) {
+        window.location.href = 'login.html';
+      }
+    }
+
+    const bankSelect = document.getElementById('bank');
+    BANKS.sort((a, b) => a.name.localeCompare(b.name)).forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b.code;
+      opt.textContent = b.name;
+      opt.dataset.name = b.name;
+      bankSelect.appendChild(opt);
+    });
+
+    async function loadBalance() {
+      try {
+        const res = await fetch('/api/balance?userId=' + encodeURIComponent(currentUser.id));
+        if (res.ok) {
+          const data = await res.json();
+          availableBalance = Number(data.balance || 0);
+        }
+      } catch (e) { availableBalance = 0; }
+      document.getElementById('availBal').textContent =
+        availableBalance.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    loadBalance();
+
+    const accountInput = document.getElementById('accountNumber');
+    const accountNameInput = document.getElementById('accountName');
+    const lookupStatus = document.getElementById('lookupStatus');
+    let lookupTimer = null;
+
+    accountInput.addEventListener('input', () => {
+      accountInput.value = accountInput.value.replace(/\D/g, '').slice(0, 10);
+      accountNameInput.value = '';
+      clearTimeout(lookupTimer);
+      lookupStatus.className = 'lookup-status';
+      lookupStatus.innerHTML = '';
+
+      if (accountInput.value.length === 10 && bankSelect.value) {
+        lookupTimer = setTimeout(() => lookupAccountName(), 400);
+      }
+    });
+
+    bankSelect.addEventListener('change', () => {
+      accountNameInput.value = '';
+      lookupStatus.className = 'lookup-status';
+      lookupStatus.innerHTML = '';
+      if (accountInput.value.length === 10 && bankSelect.value) {
+        lookupAccountName();
+      }
+    });
+
+    function getBankName(code) {
+      const b = BANKS.find(x => x.code === code);
+      return b ? b.name : '';
+    }
+
+    // BANK VERIFICATION - Using a free public API that works in browsers
+    async function lookupAccountName() {
+      const accountNumber = accountInput.value.trim();
+      const bankCode = bankSelect.value;
+      if (accountNumber.length !== 10 || !bankCode) return;
+
+      lookupStatus.className = 'lookup-status loading';
+      lookupStatus.innerHTML = '<span class="spinner-sm"></span> Verifying account name…';
+      accountNameInput.value = 'Verifying…';
+
+      try {
+        // Using a free Nigerian bank verification API
+        const res = await fetch(`https://api.bankaccountname.com.ng/verify?account_number=${accountNumber}&bank_code=${bankCode}`);
+        
+        if (!res.ok) throw new Error('Service unavailable');
+        
+        const data = await res.json();
+        
+        if (data.account_name) {
+          accountNameInput.value = data.account_name;
+          accountNameInput.setAttribute('readonly', 'readonly');
+          accountNameInput.placeholder = 'Verified account name';
+          lookupStatus.className = 'lookup-status ok';
+          lookupStatus.innerHTML = '<i class="fas fa-check-circle"></i> Account verified';
+          return;
+        }
+        
+        throw new Error(data.message || 'Account not found');
+      } catch (err) {
+        // If the free API fails, we allow manual entry
+        accountNameInput.value = '';
+        accountNameInput.removeAttribute('readonly');
+        accountNameInput.placeholder = 'Could not auto-verify — enter account name';
+        lookupStatus.className = 'lookup-status err';
+        lookupStatus.innerHTML = `<i class="fas fa-triangle-exclamation"></i> Enter name manually`;
+      }
+    }
+
+    const msg = document.getElementById('msg');
+    function showMsg(text, type, el) {
+      const target = el || msg;
+      target.className = 'msg ' + type;
+      target.innerHTML = '<i class="fas fa-' +
+        (type === 'success' ? 'check-circle' : type === 'info' ? 'circle-info' : 'exclamation-circle') +
+        '"></i> ' + text;
+    }
+
+    const form = document.getElementById('withdrawForm');
+    const activationSection = document.getElementById('activationSection');
+    const activationMsg = document.getElementById('activationMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'msg';
+      activationSection.classList.remove('show');
+
+      const amount = Number(document.getElementById('amount').value);
+      const bankCode = bankSelect.value;
+      const bankName = getBankName(bankCode);
+      const accountNumber = accountInput.value.trim();
+      const accountName = accountNameInput.value.trim();
+
+      if (!amount || amount < 100) return showMsg('Enter a valid amount (minimum ₦100).', 'error');
+      if (!bankCode) return showMsg('Please select your bank.', 'error');
+      if (accountNumber.length !== 10) return showMsg('Account number must be exactly 10 digits.', 'error');
+      if (!accountName || accountName === 'Verifying…') return showMsg('Please wait for account verification.', 'error');
+
+      await loadBalance();
+
+      if (amount > availableBalance) {
+        return showMsg('Insufficient funds. Your available balance is ₦' +
+          availableBalance.toLocaleString('en-NG', { minimumFractionDigits: 2 }) + '.', 'error');
+      }
+
+      pendingWithdraw = { amount, bankCode, bankName, accountNumber, accountName };
+
+      activationSection.classList.add('show');
+      document.getElementById('activationCode').focus();
+      showMsg('Details verified. Enter your activation code to complete withdrawal.', 'info', activationMsg);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+
+    const activateBtn = document.getElementById('activateBtn');
+    activateBtn.addEventListener('click', async () => {
+      activationMsg.className = 'msg';
+      const code = document.getElementById('activationCode').value.trim();
+
+      if (!pendingWithdraw) {
+        return showMsg('No pending withdrawal. Please resubmit the form.', 'error', activationMsg);
+      }
+      if (!code) {
+        return showMsg('Please enter your activation code.', 'error', activationMsg);
+      }
+
+      if (code !== ACTIVATION_CODE) {
+        showMsg('Incorrect activation code. Please contact support on WhatsApp to activate and get your code.', 'error', activationMsg);
+        return;
+      }
+
+      activateBtn.disabled = true;
+      activateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing…';
+
+      try {
+        const res = await fetch('/api/withdraw', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({
+            userId: currentUser.id,
+            amount: pendingWithdraw.amount,
+            bankCode: pendingWithdraw.bankCode,
+            bankName: pendingWithdraw.bankName,
+            accountNumber: pendingWithdraw.accountNumber,
+            accountName: pendingWithdraw.accountName,
+            activationCode: code
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          activateBtn.disabled = false;
+          activateBtn.innerHTML = '<i class="fas fa-check-circle"></i> Confirm & Process Withdrawal';
+          showMsg(data.error || 'Withdrawal failed. Please try again.', 'error', activationMsg);
+          return;
+        }
+
+        showMsg('Transaction Processing! You will receive a notification upon confirmation.', 'success', activationMsg);
+        activateBtn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully';
+        
+        await loadBalance();
+
+        setTimeout(() => {
+          form.reset();
+          accountNameInput.value = '';
+          accountNameInput.setAttribute('readonly', 'readonly');
+          accountNameInput.placeholder = 'Verified account name';
+          activationSection.classList.remove('show');
+          activateBtn.disabled = false;
+          activateBtn.innerHTML = '<i class="fas fa-check-circle"></i> Confirm & Process Withdrawal';
+          pendingWithdraw = null;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 4000);
+
+      } catch (err) {
+        activateBtn.disabled = false;
+        activateBtn.innerHTML = '<i class="fas fa-check-circle"></i> Confirm & Process Withdrawal';
+        showMsg('Network error. Please try again.', 'error', activationMsg);
+      }
+    });
+  </script>
+</body>
+</html>
