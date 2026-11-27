@@ -1,4 +1,23 @@
+# Dependencies
 node_modules/
+
+# Environment variables & Secrets
 .env
+.env.local
+
+# Local database backup
 users.json
+data/
+src/data/
+
+# System & Editor files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+
+# Builds
+dist/
+build/

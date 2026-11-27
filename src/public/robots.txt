@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /register.html
+Allow: /login.html
+Allow: /claim.html
+
+# Block sensitive and private areas
+Disallow: /dashboard.html
+Disallow: /withdraw.html
+Disallow: /history.html
+Disallow: /admin.html
+Disallow: /api/
+
+# Sitemap (optional)
+Sitemap: https://yourdomain.com/sitemap.xml
