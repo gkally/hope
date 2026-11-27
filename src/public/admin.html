@@ -32,7 +32,7 @@
     .stat.total .ic{background:#e2f0e9;color:#1e6f5c}
     .stat.balance .ic{background:#e8f0fb;color:#1e3a5f}
     .stat.withdraw .ic{background:#fdf3e0;color:#b26a00}
-    .stat.users .ic{background:#fdecea;color:#b3261e}
+    .stat.pending .ic{background:#fdecea;color:#b3261e}
     /* tabs */
     .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
     .tab{background:#fff;border:1.5px solid #d7e3ec;color:#2d4b63;font-weight:700;font-size:.82rem;padding:.55rem 1rem;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
@@ -78,26 +78,20 @@
     .abtn.tx:hover{background:#fce7bf}
     .abtn.del{background:#fff;color:#b3261e;border:1px solid #f0c2c0}
     .abtn.del:hover{background:#fdecea}
-    /* bulk panel */
-    .bulk-card{background:#fffdf5;border:1.5px dashed #ffd966;border-radius:22px;padding:1.2rem;margin-bottom:1.2rem}
-    .bulk-card h3{font-size:.98rem;color:#0b2b44;margin-bottom:.2rem;display:flex;align-items:center;gap:8px}
-    .bulk-card h3 i{color:#b26a00}
-    .bulk-card p{font-size:.8rem;color:#4c6e84;margin-bottom:.9rem}
-    .bulk-row{display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;align-items:end}
-    .bulk-row .field{margin:0}
-    .bulk-row .btn{height:44px;margin:0;padding:0 1.2rem;font-size:.9rem}
-    /* form fields */
-    .field{margin-bottom:1rem}
-    label{display:block;font-weight:700;font-size:.82rem;color:#0b2b44;margin-bottom:.35rem}
-    input,select,textarea{width:100%;padding:.7rem .9rem;border-radius:12px;border:1.5px solid #d7e3ec;background:#f9fcff;font-size:.9rem;color:#0b2b44;outline:none;transition:all .15s}
-    input:focus,select:focus,textarea:focus{border-color:#1e6f5c;background:#fff;box-shadow:0 0 0 4px #1e6f5c22}
-    .btn{width:100%;border:none;cursor:pointer;font-weight:800;font-size:.95rem;padding:.75rem 1.2rem;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;background:#1e6f5c;color:#fff;box-shadow:0 10px 20px -12px #1e6f5c}
-    .btn:hover:not(:disabled){background:#145a4a;transform:translateY(-1px)}
-    .btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
-    .btn.red{background:#b3261e;box-shadow:0 10px 20px -12px #b3261e}
-    .btn.red:hover:not(:disabled){background:#8f1d17}
-    .btn.ghost{background:#fff;color:#1e6f5c;border:1.5px solid #1e6f5c;box-shadow:none}
-    .btn.ghost:hover:not(:disabled){background:#f0f7ff}
+    .abtn.code{background:#e2f0e9;color:#1e6f5c;border:1px solid #b7e1c1}
+    .abtn.code:hover{background:#cdeed8}
+    /* pending cards */
+    .pending-item{background:#fff;border:1px solid #e3eef5;border-left:4px solid #b26a00;border-radius:16px;padding:1rem;margin-bottom:.8rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 5px 15px -10px #0b2b4433}
+    .pending-item .p-info{flex:1;min-width:200px}
+    .pending-item h4{font-size:.95rem;color:#0b2b44;font-weight:800;display:flex;align-items:center;gap:6px}
+    .pending-item p{font-size:.8rem;color:#4c6e84;margin-top:.2rem;line-height:1.4}
+    .pending-item .p-amt{font-size:1.2rem;font-weight:800;color:#b26a00;margin-top:.3rem}
+    .p-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+    .p-btn{border:none;cursor:pointer;font-weight:700;font-size:.8rem;padding:.6rem 1rem;border-radius:10px;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+    .p-btn.approve{background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
+    .p-btn.approve:hover{background:#cdeed8;transform:scale(1.02)}
+    .p-btn.decline{background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
+    .p-btn.decline:hover{background:#fbd6d2;transform:scale(1.02)}
     /* modal */
     .overlay{position:fixed;inset:0;background:rgba(11,43,68,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:90;overflow-y:auto}
     .overlay.show{display:flex}
@@ -113,33 +107,27 @@
     .msg.error{display:flex;background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
     .msg.success{display:flex;background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
     .msg.info{display:flex;background:#eef5ff;color:#0b2b44;border:1px solid #cfe0f5}
-    /* tx list in modal */
-    .tx-list{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;margin-top:.6rem}
-    .tx-mini{display:flex;justify-content:space-between;gap:.6rem;background:#f9fcff;border:1px solid #e3eef5;border-radius:12px;padding:.6rem .8rem;font-size:.8rem}
-    .tx-mini .l{flex:1;min-width:0}
-    .tx-mini .l strong{display:block;color:#0b2b44;font-size:.82rem}
-    .tx-mini .l small{color:#8aa4b8;font-size:.7rem}
-    .tx-mini .r{text-align:right;font-weight:800;white-space:nowrap}
-    .tx-mini .r.credit{color:#137333}
-    .tx-mini .r.debit{color:#b3261e}
-    /* misc */
-    .loading{padding:2rem;text-align:center;color:#4c6e84;font-size:.9rem}
+    /* form fields inside modals */
+    .field{margin-bottom:1rem}
+    label{display:block;font-weight:700;font-size:.82rem;color:#0b2b44;margin-bottom:.35rem}
+    input{width:100%;padding:.7rem .9rem;border-radius:12px;border:1.5px solid #d7e3ec;background:#f9fcff;font-size:.9rem;color:#0b2b44;outline:none;transition:all .15s}
+    input:focus{border-color:#1e6f5c;background:#fff;box-shadow:0 0 0 4px #1e6f5c22}
+    .btn{width:100%;border:none;cursor:pointer;font-weight:800;font-size:.95rem;padding:.75rem 1.2rem;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;background:#1e6f5c;color:#fff;box-shadow:0 10px 20px -12px #1e6f5c}
+    .btn:hover:not(:disabled){background:#145a4a;transform:translateY(-1px)}
+    .btn:disabled{opacity:.65;cursor:not-allowed}
+    .btn.red{background:#b3261e;box-shadow:0 10px 20px -12px #b3261e}
+    .btn.red:hover:not(:disabled){background:#8f1d17}
+    /* empty & loading */
+    .loading,.empty{padding:2.4rem 1rem;text-align:center;color:#4c6e84;font-size:.9rem}
     .spinner{width:30px;height:30px;border:4px solid #e2f0e9;border-top-color:#1e6f5c;border-radius:50%;animation:spin .9s linear infinite;margin:0 auto .6rem}
     @keyframes spin{to{transform:rotate(360deg)}}
-    .empty{padding:2rem;text-align:center;color:#4c6e84;font-size:.9rem}
     .empty i{font-size:2rem;color:#b8d0e0;display:block;margin-bottom:.5rem}
     /* toast */
     .toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(120%);background:#0b2b44;color:#fff;padding:.85rem 1.3rem;border-radius:14px;font-size:.88rem;font-weight:600;box-shadow:0 18px 34px -12px #0b2b44aa;display:flex;align-items:center;gap:8px;z-index:120;transition:transform .3s ease;max-width:92%}
     .toast.show{transform:translateX(-50%) translateY(0)}
     .toast.ok{background:#137333}
     .toast.err{background:#b3261e}
-    @media(max-width:640px){
-      .main{padding:1rem}
-      .stat .val{font-size:1.3rem}
-      .bulk-row{grid-template-columns:1fr}
-      .u-actions{width:100%}
-      .abtn{flex:1;justify-content:center}
-    }
+    @media(max-width:640px){.main{padding:1rem}.stat .val{font-size:1.3rem}.u-actions{width:100%}.abtn{flex:1;justify-content:center}.p-actions{width:100%}.p-btn{flex:1;justify-content:center}}
   </style>
 </head>
 <body>
@@ -161,40 +149,39 @@
   <div class="main">
     <!-- Stats -->
     <div class="stats">
-      <div class="stat users">
+      <div class="stat total">
         <div class="ic"><i class="fas fa-users"></i></div>
-        <div class="lbl"><i class="fas fa-users"></i> Total Users</div>
+        <div class="lbl">Total Users</div>
         <div class="val" id="statUsers">—</div>
       </div>
       <div class="stat balance">
         <div class="ic"><i class="fas fa-wallet"></i></div>
-        <div class="lbl"><i class="fas fa-wallet"></i> Total Balance</div>
+        <div class="lbl">Total Balance</div>
         <div class="val" id="statBalance">—</div>
-      </div>
-      <div class="stat total">
-        <div class="ic"><i class="fas fa-arrow-down"></i></div>
-        <div class="lbl"><i class="fas fa-arrow-down"></i> Total Credited</div>
-        <div class="val" id="statCredit">—</div>
       </div>
       <div class="stat withdraw">
         <div class="ic"><i class="fas fa-arrow-up"></i></div>
-        <div class="lbl"><i class="fas fa-arrow-up"></i> Total Withdrawn</div>
+        <div class="lbl">Total Withdrawn</div>
         <div class="val" id="statDebit">—</div>
+      </div>
+      <div class="stat pending">
+        <div class="ic"><i class="fas fa-clock"></i></div>
+        <div class="lbl">Pending Requests</div>
+        <div class="val" id="statPending">—</div>
       </div>
     </div>
 
     <!-- Tabs -->
     <div class="tabs">
       <button class="tab active" data-tab="users"><i class="fas fa-users-cog"></i> Manage Users</button>
-      <button class="tab" data-tab="credit"><i class="fas fa-plus-circle"></i> Bulk Credit</button>
-      <button class="tab" data-tab="debit"><i class="fas fa-minus-circle"></i> Bulk Debit</button>
-      <button class="tab" data-tab="transactions"><i class="fas fa-receipt"></i> All Transactions</button>
+      <button class="tab" data-tab="pending"><i class="fas fa-hourglass-half"></i> Pending Withdrawals</button>
+      <button class="tab" data-tab="bulk"><i class="fas fa-bolt"></i> Bulk Credit</button>
     </div>
 
     <!-- USERS TAB -->
     <div class="panel" id="tab-users">
       <h2><i class="fas fa-users-cog"></i> Manage Users</h2>
-      <p class="hint">Credit, debit, reset PIN, view transactions, or delete users.</p>
+      <p class="hint">Credit, debit, reset PIN, generate activation codes, view transactions, or delete users.</p>
       <div class="toolbar">
         <div class="search-wrap">
           <i class="fas fa-search"></i>
@@ -207,27 +194,33 @@
       </div>
     </div>
 
+    <!-- PENDING WITHDRAWALS TAB -->
+    <div class="panel" id="tab-pending" style="display:none">
+      <h2><i class="fas fa-hourglass-half"></i> Pending Withdrawals</h2>
+      <p class="hint">Approve to mark as successful, or decline to reverse the amount back to the user's balance.</p>
+      <div class="toolbar">
+        <button class="refresh" id="refreshPending"><i class="fas fa-rotate-right"></i> Refresh</button>
+      </div>
+      <div id="pendingList">
+        <div class="loading"><div class="spinner"></div> Loading pending requests…</div>
+      </div>
+    </div>
+
     <!-- BULK CREDIT TAB -->
-    <div class="panel" id="tab-credit" style="display:none">
-      <h2><i class="fas fa-plus-circle"></i> Bulk Credit</h2>
+    <div class="panel" id="tab-bulk" style="display:none">
+      <h2><i class="fas fa-bolt"></i> Bulk Credit</h2>
       <p class="hint">Credit all users at once (e.g. monthly ₦50,000 disbursement) or a single user by ID.</p>
-      <div class="bulk-card">
-        <h3><i class="fas fa-bolt"></i> Monthly Support Disbursement</h3>
-        <p>Credit every registered user with the monthly support amount in one click.</p>
-        <div class="bulk-row">
-          <div class="field">
-            <label>Amount per user (₦)</label>
-            <input type="number" id="bulkAmount" value="50000" min="1" step="1">
-          </div>
-          <div class="field">
-            <label>Description</label>
-            <input type="text" id="bulkDesc" value="Renewed Hope Monthly Support" maxlength="120">
-          </div>
-          <button class="btn" id="bulkCreditBtn"><i class="fas fa-users"></i> Credit All Users</button>
+      <div style="background:#fffdf5;border:1.5px dashed #ffd966;border-radius:22px;padding:1.2rem;margin-bottom:1.2rem">
+        <h3 style="font-size:.98rem;color:#0b2b44;margin-bottom:.2rem"><i class="fas fa-bolt" style="color:#b26a00"></i> Monthly Support Disbursement</h3>
+        <p style="font-size:.8rem;color:#4c6e84;margin-bottom:.9rem">Credit every registered user with the monthly support amount in one click.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;align-items:end">
+          <div class="field" style="margin:0"><label>Amount per user (₦)</label><input type="number" id="bulkAmount" value="50000" min="1" step="1"></div>
+          <div class="field" style="margin:0"><label>Description</label><input type="text" id="bulkDesc" value="Renewed Hope Monthly Support" maxlength="120"></div>
+          <button class="btn" id="bulkCreditBtn" style="height:44px;width:auto;padding:0 1.2rem"><i class="fas fa-users"></i> Credit All</button>
         </div>
       </div>
-      <div class="field" style="max-width:420px">
-        <label>Credit a single user by ID or phone</label>
+      <div style="max-width:420px">
+        <label style="display:block;font-weight:700;font-size:.82rem;color:#0b2b44;margin-bottom:.35rem">Credit a single user by ID or phone</label>
         <input type="text" id="singleCreditId" placeholder="User ID (e.g. RH-XXXX) or phone number">
         <div style="display:flex;gap:.5rem;margin-top:.6rem">
           <input type="number" id="singleCreditAmount" placeholder="Amount ₦" min="1">
@@ -235,36 +228,9 @@
         </div>
       </div>
     </div>
-
-    <!-- BULK DEBIT TAB -->
-    <div class="panel" id="tab-debit" style="display:none">
-      <h2><i class="fas fa-minus-circle"></i> Bulk Debit</h2>
-      <p class="hint">Debit a single user by ID or phone. Use this for corrections or reversals.</p>
-      <div class="field" style="max-width:420px">
-        <label>User ID or Phone</label>
-        <input type="text" id="singleDebitId" placeholder="User ID (e.g. RH-XXXX) or phone number">
-        <div style="display:flex;gap:.5rem;margin-top:.6rem">
-          <input type="number" id="singleDebitAmount" placeholder="Amount ₦" min="1">
-          <input type="text" id="singleDebitDesc" placeholder="Reason (optional)" style="flex:1">
-          <button class="btn red" id="singleDebitBtn" style="width:auto;padding:0 1.2rem"><i class="fas fa-minus"></i> Debit</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- TRANSACTIONS TAB -->
-    <div class="panel" id="tab-transactions" style="display:none">
-      <h2><i class="fas fa-receipt"></i> All Transactions</h2>
-      <p class="hint">Every transaction across all users, newest first.</p>
-      <div class="toolbar">
-        <button class="refresh" id="refreshTx"><i class="fas fa-rotate-right"></i> Refresh</button>
-      </div>
-      <div class="users" id="allTxList">
-        <div class="loading"><div class="spinner"></div> Loading transactions…</div>
-      </div>
-    </div>
   </div>
 
-  <!-- Generic action modal -->
+  <!-- Generic Action Modal -->
   <div class="overlay" id="actionOverlay">
     <div class="modal">
       <button class="close" id="closeAction"><i class="fas fa-times"></i></button>
@@ -275,24 +241,14 @@
     </div>
   </div>
 
-  <!-- Transactions modal -->
-  <div class="overlay" id="txOverlay">
-    <div class="modal">
-      <button class="close" id="closeTx"><i class="fas fa-times"></i></button>
-      <h2><i class="fas fa-receipt"></i> User Transactions</h2>
-      <div class="who" id="txWho"></div>
-      <div class="tx-list" id="txList"></div>
-    </div>
-  </div>
-
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastText"></span></div>
 
   <script>
     // ===== CONFIG =====
-    const API = ''; // same origin
     let adminKey = sessionStorage.getItem('rh_admin_key') || '';
     let allUsers = [];
     let activeTab = 'users';
+    let pendingWithdrawals = [];
 
     // ===== Guard =====
     if (!adminKey) {
@@ -304,29 +260,22 @@
 
     // ===== Helpers =====
     const fmt = n => '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const fmtShort = n => {
-      n = Number(n || 0);
-      if (n >= 1e9) return '₦' + (n/1e9).toFixed(2) + 'B';
-      if (n >= 1e6) return '₦' + (n/1e6).toFixed(2) + 'M';
-      if (n >= 1e3) return '₦' + (n/1e3).toFixed(1) + 'K';
-      return fmt(n);
-    };
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const initials = name => (name || 'U').trim().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
     const dateFmt = iso => { try { return new Date(iso).toLocaleString('en-NG', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); } catch { return iso; } };
-
+    
     function toast(msg, type) {
       const el = document.getElementById('toast');
       el.className = 'toast show ' + (type || '');
       document.getElementById('toastText').textContent = msg;
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.className = 'toast ' + (type || ''), 2800);
+      el._t = setTimeout(() => el.className = 'toast ' + (type || ''), 3000);
     }
 
     async function api(path, opts = {}) {
       const headers = Object.assign({ 'x-admin-key': adminKey }, opts.headers || {});
       if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
-      const res = await fetch(API + path, Object.assign({}, opts, { headers }));
+      const res = await fetch(path, Object.assign({}, opts, { headers }));
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Request failed');
       return data;
@@ -338,11 +287,11 @@
         document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
         t.classList.add('active');
         activeTab = t.dataset.tab;
-        ['users','credit','debit','transactions'].forEach(name => {
+        ['users','pending','bulk'].forEach(name => {
           document.getElementById('tab-' + name).style.display = (name === activeTab) ? '' : 'none';
         });
         if (activeTab === 'users') loadUsers();
-        if (activeTab === 'transactions') loadAllTransactions();
+        if (activeTab === 'pending') loadPending();
       });
     });
 
@@ -352,26 +301,24 @@
       window.location.href = 'index.html';
     });
 
-    // ===== Load users =====
+    // ===== Load Users =====
     async function loadUsers() {
       const list = document.getElementById('usersList');
       list.innerHTML = '<div class="loading"><div class="spinner"></div> Loading users…</div>';
       try {
         const data = await api('/api/admin/users');
         allUsers = data.users || [];
+        
         document.getElementById('statUsers').textContent = allUsers.length;
-        let totalBal = 0, totalCredit = 0, totalDebit = 0;
+        let totalBal = 0, totalDebit = 0;
         allUsers.forEach(u => {
           totalBal += Number(u.balance || 0);
           (u.transactions || []).forEach(t => {
-            const amt = Number(t.amount || 0);
-            const isCredit = ['credit','deposit','monthly'].includes(t.type);
-            if (isCredit) totalCredit += amt; else totalDebit += amt;
+            if (t.type === 'withdrawal' && t.status === 'completed') totalDebit += Number(t.amount || 0);
           });
         });
-        document.getElementById('statBalance').textContent = fmtShort(totalBal);
-        document.getElementById('statCredit').textContent = fmtShort(totalCredit);
-        document.getElementById('statDebit').textContent = fmtShort(totalDebit);
+        document.getElementById('statBalance').textContent = fmt(totalBal);
+        document.getElementById('statDebit').textContent = fmt(totalDebit);
         renderUsers();
       } catch (err) {
         if (String(err.message).toLowerCase().includes('admin')) {
@@ -412,6 +359,7 @@
             <button class="abtn credit" data-act="credit"><i class="fas fa-plus"></i> Credit</button>
             <button class="abtn debit" data-act="debit"><i class="fas fa-minus"></i> Debit</button>
             <button class="abtn pin" data-act="pin"><i class="fas fa-key"></i> PIN</button>
+            <button class="abtn code" data-act="code"><i class="fas fa-shield-keyhole"></i> Activation Code</button>
             <button class="abtn tx" data-act="tx"><i class="fas fa-receipt"></i> Tx</button>
             <button class="abtn del" data-act="del"><i class="fas fa-trash"></i> Delete</button>
           </div>
@@ -428,20 +376,83 @@
             if (act === 'credit') openCreditDebit(u, 'credit');
             if (act === 'debit') openCreditDebit(u, 'debit');
             if (act === 'pin') openPinReset(u);
+            if (act === 'code') openActivationCode(u);
             if (act === 'tx') openTx(u);
             if (act === 'del') confirmDelete(u);
           });
         });
       });
     }
-
     document.getElementById('searchUsers').addEventListener('input', renderUsers);
     document.getElementById('refreshUsers').addEventListener('click', loadUsers);
 
-    // ===== Modal helpers =====
+    // ===== Load Pending Withdrawals =====
+    async function loadPending() {
+      const list = document.getElementById('pendingList');
+      list.innerHTML = '<div class="loading"><div class="spinner"></div> Loading pending requests…</div>';
+      try {
+        // We fetch all users, then filter for pending withdrawals
+        const data = await api('/api/admin/users');
+        allUsers = data.users || [];
+        
+        pendingWithdrawals = [];
+        allUsers.forEach(u => {
+          (u.transactions || []).forEach(t => {
+            if (t.type === 'withdrawal' && t.status === 'processing') {
+              pendingWithdrawals.push({ ...t, user: u });
+            }
+          });
+        });
+
+        document.getElementById('statPending').textContent = pendingWithdrawals.length;
+
+        if (!pendingWithdrawals.length) {
+          list.innerHTML = '<div class="empty"><i class="fas fa-check-circle" style="color:#137333"></i> No pending withdrawals right now.</div>';
+          return;
+        }
+
+        list.innerHTML = pendingWithdrawals.map(p => `
+          <div class="pending-item">
+            <div class="p-info">
+              <h4><i class="fas fa-user"></i> ${esc(p.user.fullname)} <span style="font-size:.7rem;background:#e2f0e9;color:#1e6f5c;padding:.1rem .4rem;border-radius:20px">${esc(p.user.id)}</span></h4>
+              <p>Bank: <strong>${esc(p.bankName)}</strong> | Acc: <strong>${esc(p.accountNumber)}</strong> | Name: <strong>${esc(p.accountName)}</strong></p>
+              <p style="font-size:.75rem;color:#8aa4b8;margin-top:.2rem"><i class="far fa-clock"></i> ${esc(dateFmt(p.createdAt))}</p>
+              <div class="p-amt">${fmt(p.amount)}</div>
+            </div>
+            <div class="p-actions">
+              <button class="p-btn approve" onclick="processWithdrawal('${esc(p.id)}', '${esc(p.user.id)}', ${p.amount}, 'approve')"><i class="fas fa-check"></i> Approve</button>
+              <button class="p-btn decline" onclick="processWithdrawal('${esc(p.id)}', '${esc(p.user.id)}', ${p.amount}, 'decline')"><i class="fas fa-times"></i> Decline</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        list.innerHTML = '<div class="empty"><i class="fas fa-circle-exclamation"></i> ' + esc(err.message) + '</div>';
+      }
+    }
+    document.getElementById('refreshPending').addEventListener('click', loadPending);
+
+    // Approve/Decline Logic
+    window.processWithdrawal = async function(txId, userId, amount, action) {
+      if (!confirm(`Are you sure you want to ${action} this withdrawal of ${fmt(amount)}?`)) return;
+      try {
+        const res = await fetch('/api/admin/process-withdrawal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+          body: JSON.stringify({ userId, transactionId: txId, action })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to process');
+
+        toast(action === 'approve' ? 'Withdrawal Approved ✅' : 'Withdrawal Declined & Reversed ❌', action === 'approve' ? 'ok' : 'err');
+        loadPending();
+      } catch (err) {
+        toast(err.message, 'err');
+      }
+    };
+
+    // ===== Modal Helpers =====
     const overlay = document.getElementById('actionOverlay');
-    const closeAction = document.getElementById('closeAction');
-    closeAction.addEventListener('click', () => overlay.classList.remove('show'));
+    document.getElementById('closeAction').addEventListener('click', () => overlay.classList.remove('show'));
     overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
 
     function setAction(titleIcon, titleText, whoHtml, bodyHtml) {
@@ -453,67 +464,58 @@
       overlay.classList.add('show');
     }
 
-    // ===== Credit / Debit modal =====
+    // ===== Credit / Debit Modal =====
     function openCreditDebit(user, mode) {
       const isCredit = mode === 'credit';
-      setAction(
-        isCredit ? 'fa-plus-circle' : 'fa-minus-circle',
-        isCredit ? 'Credit User' : 'Debit User',
-        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone) + ' · Current balance: <strong>' + fmt(user.balance) + '</strong>',
-        `
-          <div class="field">
-            <label>Amount (₦)</label>
-            <input type="number" id="amt" min="1" step="1" placeholder="e.g. 50000">
-          </div>
-          <div class="field">
-            <label>Description</label>
-            <input type="text" id="desc" value="${isCredit ? 'Manual credit by admin' : 'Manual debit by admin'}" maxlength="120">
-          </div>
-          <button class="btn ${isCredit ? '' : 'red'}" id="doBtn"><i class="fas fa-${isCredit ? 'plus' : 'minus'}"></i> ${isCredit ? 'Credit' : 'Debit'} User</button>
-        `
+      setAction(isCredit ? 'fa-plus-circle' : 'fa-minus-circle', isCredit ? 'Credit User' : 'Debit User',
+        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone) + ' · Balance: <strong>' + fmt(user.balance) + '</strong>',
+        `<div class="field"><label>Amount (₦)</label><input type="number" id="amt" min="1" step="1" placeholder="e.g. 50000"></div>
+         <div class="field"><label>Description</label><input type="text" id="desc" value="${isCredit ? 'Manual credit by admin' : 'Manual debit by admin'}" maxlength="120"></div>
+         <button class="btn ${isCredit ? '' : 'red'}" id="doBtn"><i class="fas fa-${isCredit ? 'plus' : 'minus'}"></i> ${isCredit ? 'Credit' : 'Debit'}</button>`
       );
       document.getElementById('doBtn').addEventListener('click', async () => {
         const amt = Number(document.getElementById('amt').value);
         const desc = document.getElementById('desc').value.trim();
         const msgEl = document.getElementById('actionMsg');
         if (!amt || amt <= 0) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Enter a valid amount.'; return; }
-        if (!isCredit && amt > Number(user.balance || 0)) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> User balance is lower than debit amount.'; return; }
         const btn = document.getElementById('doBtn');
         btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing…';
         try {
           const data = await api('/api/admin/' + (isCredit ? 'credit' : 'debit'), {
-            method: 'POST',
-            body: JSON.stringify({ userId: user.id, amount: amt, description: desc })
+            method: 'POST', body: JSON.stringify({ userId: user.id, amount: amt, description: desc })
           });
           msgEl.className = 'msg success';
-          msgEl.innerHTML = '<i class="fas fa-check-circle"></i> ' + (isCredit ? 'Credited' : 'Debited') + ' ' + fmt(amt) + '. New balance: ' + fmt(data.balance);
+          msgEl.innerHTML = '<i class="fas fa-check-circle"></i> New balance: ' + fmt(data.balance);
           toast((isCredit ? 'Credited ' : 'Debited ') + fmt(amt), 'ok');
-          setTimeout(() => { overlay.classList.remove('show'); loadUsers(); }, 900);
+          setTimeout(() => { overlay.classList.remove('show'); loadUsers(); }, 1000);
         } catch (err) {
-          msgEl.className = 'msg error';
-          msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
-          btn.disabled = false; btn.innerHTML = '<i class="fas fa-' + (isCredit ? 'plus' : 'minus') + '"></i> ' + (isCredit ? 'Credit' : 'Debit') + ' User';
+          msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
+          btn.disabled = false; btn.innerHTML = '<i class="fas fa-' + (isCredit ? 'plus' : 'minus') + '"></i> ' + (isCredit ? 'Credit' : 'Debit');
         }
       });
     }
 
-    // ===== PIN reset modal =====
-    function openPinReset(user) {
-      setAction(
-        'fa-key',
-        'Change User PIN',
+    // ===== Generate Activation Code =====
+    function openActivationCode(user) {
+      const generatedCode = Math.floor(100000 + Math.random() * 900000); // Generate random 6-digit
+      setAction('fa-shield-keyhole', 'Generate Activation Code',
         '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone),
-        `
-          <div class="field">
-            <label>New 6-digit PIN</label>
-            <input type="password" id="newPin" inputmode="numeric" maxlength="6" placeholder="••••••">
-          </div>
-          <div class="field">
-            <label>Confirm New PIN</label>
-            <input type="password" id="newPin2" inputmode="numeric" maxlength="6" placeholder="••••••">
-          </div>
-          <button class="btn" id="doBtn"><i class="fas fa-key"></i> Update PIN</button>
-        `
+        `<p style="font-size:.85rem;color:#4c6e84;margin-bottom:1rem">Share this code with the user so they can enter it on the withdrawal page.</p>
+         <div style="background:#f0f7ff;border:2px dashed #1e6f5c;border-radius:16px;padding:1.5rem;text-align:center;margin-bottom:1rem">
+            <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:#1e6f5c;font-weight:800;margin-bottom:.5rem">Activation Code</div>
+            <div style="font-size:2.2rem;font-weight:900;color:#0b2b44;letter-spacing:.2em">${generatedCode}</div>
+         </div>
+         <button class="btn" id="copyCodeBtn" onclick="navigator.clipboard.writeText('${generatedCode}'); this.innerHTML='<i class=\\'fas fa-check\\'></i> Copied!'"><i class="fas fa-copy"></i> Copy Code</button>`
+      );
+    }
+
+    // ===== PIN Reset =====
+    function openPinReset(user) {
+      setAction('fa-key', 'Change User PIN',
+        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone),
+        `<div class="field"><label>New 6-digit PIN</label><input type="password" id="newPin" inputmode="numeric" maxlength="6" placeholder="••••••"></div>
+         <div class="field"><label>Confirm New PIN</label><input type="password" id="newPin2" inputmode="numeric" maxlength="6" placeholder="••••••"></div>
+         <button class="btn" id="doBtn"><i class="fas fa-key"></i> Update PIN</button>`
       );
       document.getElementById('newPin').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0,6));
       document.getElementById('newPin2').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0,6));
@@ -521,123 +523,89 @@
         const p1 = document.getElementById('newPin').value;
         const p2 = document.getElementById('newPin2').value;
         const msgEl = document.getElementById('actionMsg');
-        if (!/^\d{6}$/.test(p1)) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> PIN must be exactly 6 digits.'; return; }
+        if (!/^\d{6}$/.test(p1)) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> PIN must be 6 digits.'; return; }
         if (p1 !== p2) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> PINs do not match.'; return; }
         const btn = document.getElementById('doBtn');
         btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating…';
         try {
-          await api('/api/admin/reset-pin', {
-            method: 'POST',
-            body: JSON.stringify({ userId: user.id, pin: p1 })
-          });
-          msgEl.className = 'msg success';
-          msgEl.innerHTML = '<i class="fas fa-check-circle"></i> PIN updated successfully for ' + esc(user.fullname) + '.';
+          await api('/api/admin/reset-pin', { method: 'POST', body: JSON.stringify({ userId: user.id, pin: p1 }) });
+          msgEl.className = 'msg success'; msgEl.innerHTML = '<i class="fas fa-check-circle"></i> PIN updated successfully.';
           toast('PIN updated', 'ok');
           setTimeout(() => overlay.classList.remove('show'), 900);
         } catch (err) {
-          msgEl.className = 'msg error';
-          msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
+          msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
           btn.disabled = false; btn.innerHTML = '<i class="fas fa-key"></i> Update PIN';
         }
       });
     }
 
-    // ===== View transactions modal =====
-    const txOverlay = document.getElementById('txOverlay');
-    document.getElementById('closeTx').addEventListener('click', () => txOverlay.classList.remove('show'));
-    txOverlay.addEventListener('click', e => { if (e.target === txOverlay) txOverlay.classList.remove('show'); });
-
+    // ===== Transactions Modal =====
     function openTx(user) {
-      document.getElementById('txWho').innerHTML = '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone) + ' · Balance: <strong>' + fmt(user.balance) + '</strong>';
-      const list = document.getElementById('txList');
-      const tx = user.transactions || [];
-      if (!tx.length) {
-        list.innerHTML = '<div class="empty"><i class="fas fa-receipt"></i> No transactions yet.</div>';
-      } else {
-        list.innerHTML = tx.map(t => {
+      setAction('fa-receipt', 'User Transactions',
+        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Balance: <strong>' + fmt(user.balance) + '</strong>',
+        '<div style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem">' +
+        ((user.transactions || []).length ? user.transactions.map(t => {
           const isCredit = ['credit','deposit','monthly'].includes(t.type);
-          return `
-            <div class="tx-mini">
-              <div class="l">
-                <strong>${esc(isCredit ? (t.type === 'monthly' ? 'Monthly Support' : 'Credit') : 'Debit/Withdrawal')}</strong>
-                <small>${esc(t.description || t.bankName || '—')} · ${esc(dateFmt(t.createdAt))} · ${esc(t.status || 'completed')}</small>
-              </div>
-              <div class="r ${isCredit ? 'credit' : 'debit'}">${isCredit ? '+' : '−'}${fmt(t.amount)}</div>
+          return `<div style="display:flex;justify-content:space-between;gap:.6rem;background:#f9fcff;border:1px solid #e3eef5;border-radius:12px;padding:.6rem .8rem;font-size:.8rem">
+            <div style="flex:1;min-width:0">
+              <strong style="display:block;color:#0b2b44;font-size:.82rem">${esc(isCredit ? (t.type === 'monthly' ? 'Monthly Support' : 'Credit') : 'Withdrawal')}</strong>
+              <small style="color:#8aa4b8;font-size:.7rem">${esc(t.description || t.bankName || '—')} · ${esc(dateFmt(t.createdAt))} · <span style="text-transform:capitalize">${esc(t.status)}</span></small>
             </div>
-          `;
-        }).join('');
-      }
-      txOverlay.classList.add('show');
+            <div style="text-align:right;font-weight:800;white-space:nowrap;color:${isCredit ? '#137333' : '#b3261e'}">${isCredit ? '+' : '−'}${fmt(t.amount)}</div>
+          </div>`;
+        }).join('') : '<div class="empty"><i class="fas fa-receipt"></i> No transactions.</div>') + '</div>'
+      );
     }
 
-    // ===== Delete user =====
+    // ===== Delete User =====
     function confirmDelete(user) {
-      setAction(
-        'fa-trash',
-        'Delete User',
-        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone) + ' · Balance: <strong>' + fmt(user.balance) + '</strong>',
-        `
-          <p style="font-size:.85rem;color:#b3261e;background:#fdecea;border:1px solid #f5c6c2;border-radius:12px;padding:.7rem .9rem;margin-bottom:1rem">
-            <i class="fas fa-triangle-exclamation"></i> This action is permanent. The user and all their transactions will be removed.
-          </p>
-          <button class="btn red" id="doBtn"><i class="fas fa-trash"></i> Yes, Delete User</button>
-        `
+      setAction('fa-trash', 'Delete User',
+        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Balance: <strong>' + fmt(user.balance) + '</strong>',
+        `<p style="font-size:.85rem;color:#b3261e;background:#fdecea;border:1px solid #f5c6c2;border-radius:12px;padding:.7rem .9rem;margin-bottom:1rem"><i class="fas fa-triangle-exclamation"></i> This action is permanent.</p>
+         <button class="btn red" id="doBtn"><i class="fas fa-trash"></i> Delete User</button>`
       );
       document.getElementById('doBtn').addEventListener('click', async () => {
         const btn = document.getElementById('doBtn');
         btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting…';
         try {
-          await api('/api/admin/delete-user', {
-            method: 'POST',
-            body: JSON.stringify({ userId: user.id })
-          });
-          toast('User deleted', 'ok');
-          overlay.classList.remove('show');
-          loadUsers();
+          await api('/api/admin/delete-user', { method: 'POST', body: JSON.stringify({ userId: user.id }) });
+          toast('User deleted', 'ok'); overlay.classList.remove('show'); loadUsers();
         } catch (err) {
           const msgEl = document.getElementById('actionMsg');
-          msgEl.className = 'msg error';
-          msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
-          btn.disabled = false; btn.innerHTML = '<i class="fas fa-trash"></i> Yes, Delete User';
+          msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
+          btn.disabled = false; btn.innerHTML = '<i class="fas fa-trash"></i> Delete User';
         }
       });
     }
 
-    // ===== Bulk credit =====
+    // ===== Bulk Credit =====
     document.getElementById('bulkCreditBtn').addEventListener('click', async () => {
       const amt = Number(document.getElementById('bulkAmount').value);
       const desc = document.getElementById('bulkDesc').value.trim();
       if (!amt || amt <= 0) return toast('Enter a valid amount', 'err');
-      if (!confirm('Credit ' + fmt(amt) + ' to ALL users? This cannot be undone.')) return;
+      if (!confirm('Credit ' + fmt(amt) + ' to ALL users?')) return;
       const btn = document.getElementById('bulkCreditBtn');
-      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Crediting…';
+      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
       try {
-        const data = await api('/api/admin/bulk-credit', {
-          method: 'POST',
-          body: JSON.stringify({ amount: amt, description: desc })
-        });
+        const data = await api('/api/admin/bulk-credit', { method: 'POST', body: JSON.stringify({ amount: amt, description: desc }) });
         toast('Credited ' + fmt(amt) + ' to ' + data.count + ' users', 'ok');
         loadUsers();
       } catch (err) {
         toast(err.message, 'err');
       } finally {
-        btn.disabled = false; btn.innerHTML = '<i class="fas fa-users"></i> Credit All Users';
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-users"></i> Credit All';
       }
     });
 
-    // ===== Single credit =====
+    // ===== Single Credit =====
     document.getElementById('singleCreditBtn').addEventListener('click', async () => {
       const idRaw = document.getElementById('singleCreditId').value.trim();
       const amt = Number(document.getElementById('singleCreditAmount').value);
-      if (!idRaw) return toast('Enter user ID or phone', 'err');
-      if (!amt || amt <= 0) return toast('Enter a valid amount', 'err');
+      if (!idRaw || !amt) return toast('Fill all fields', 'err');
       const btn = document.getElementById('singleCreditBtn');
       btn.disabled = true;
       try {
-        const data = await api('/api/admin/credit-by-identifier', {
-          method: 'POST',
-          body: JSON.stringify({ identifier: idRaw, amount: amt, description: 'Manual credit by admin' })
-        });
+        const data = await api('/api/admin/credit-by-identifier', { method: 'POST', body: JSON.stringify({ identifier: idRaw, amount: amt, description: 'Manual credit by admin' }) });
         toast('Credited ' + fmt(amt) + ' to ' + data.user.fullname, 'ok');
         document.getElementById('singleCreditId').value = '';
         document.getElementById('singleCreditAmount').value = '';
@@ -649,62 +617,7 @@
       }
     });
 
-    // ===== Single debit =====
-    document.getElementById('singleDebitBtn').addEventListener('click', async () => {
-      const idRaw = document.getElementById('singleDebitId').value.trim();
-      const amt = Number(document.getElementById('singleDebitAmount').value);
-      const desc = document.getElementById('singleDebitDesc').value.trim() || 'Manual debit by admin';
-      if (!idRaw) return toast('Enter user ID or phone', 'err');
-      if (!amt || amt <= 0) return toast('Enter a valid amount', 'err');
-      const btn = document.getElementById('singleDebitBtn');
-      btn.disabled = true;
-      try {
-        const data = await api('/api/admin/debit-by-identifier', {
-          method: 'POST',
-          body: JSON.stringify({ identifier: idRaw, amount: amt, description: desc })
-        });
-        toast('Debited ' + fmt(amt) + ' from ' + data.user.fullname, 'ok');
-        document.getElementById('singleDebitId').value = '';
-        document.getElementById('singleDebitAmount').value = '';
-        document.getElementById('singleDebitDesc').value = '';
-        loadUsers();
-      } catch (err) {
-        toast(err.message, 'err');
-      } finally {
-        btn.disabled = false; btn.innerHTML = '<i class="fas fa-minus"></i> Debit';
-      }
-    });
-
-    // ===== All transactions =====
-    async function loadAllTransactions() {
-      const list = document.getElementById('allTxList');
-      list.innerHTML = '<div class="loading"><div class="spinner"></div> Loading transactions…</div>';
-      try {
-        const data = await api('/api/admin/transactions');
-        const tx = data.transactions || [];
-        if (!tx.length) {
-          list.innerHTML = '<div class="empty"><i class="fas fa-receipt"></i> No transactions yet.</div>';
-          return;
-        }
-        list.innerHTML = tx.map(t => {
-          const isCredit = ['credit','deposit','monthly'].includes(t.type);
-          return `
-            <div class="tx-mini" style="padding:.8rem 1rem">
-              <div class="l">
-                <strong>${esc(t.userName || 'Unknown')} · ${esc(t.userId || '')}</strong>
-                <small>${esc(isCredit ? 'Credit' : 'Debit')} · ${esc(t.description || t.bankName || '—')} · ${esc(dateFmt(t.createdAt))} · ${esc(t.status || 'completed')}</small>
-              </div>
-              <div class="r ${isCredit ? 'credit' : 'debit'}">${isCredit ? '+' : '−'}${fmt(t.amount)}</div>
-            </div>
-          `;
-        }).join('');
-      } catch (err) {
-        list.innerHTML = '<div class="empty"><i class="fas fa-circle-exclamation"></i> ' + esc(err.message) + '</div>';
-      }
-    }
-    document.getElementById('refreshTx').addEventListener('click', loadAllTransactions);
-
-    // ===== init =====
+    // ===== Init =====
     loadUsers();
   </script>
 </body>

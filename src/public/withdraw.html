@@ -11,11 +11,13 @@
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
     body{background:linear-gradient(145deg,#f5f9ff 0%,#e6f0fa 100%);min-height:100vh;padding:1.5rem;display:flex;flex-direction:column;align-items:center}
     .wrap{max-width:640px;width:100%}
+    /* top nav */
     .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
     .back{display:inline-flex;align-items:center;gap:8px;color:#1e6f5c;text-decoration:none;font-weight:600;font-size:.92rem;background:#fff;padding:.5rem .9rem;border-radius:50px;border:1px solid #e3eef5;box-shadow:0 8px 18px -12px #0b2b4433}
     .back:hover{background:#f0f7ff}
     .logo-small{display:flex;align-items:center;gap:8px;font-weight:800;color:#0b2b44;font-size:.95rem}
     .logo-small .dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1e6f5c,#0b2b44);display:flex;align-items:center;justify-content:center;color:#ffd966;font-size:.8rem;font-weight:800;border:2px solid #ffd966}
+    /* card */
     .card{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:36px;box-shadow:0 25px 50px -12px rgba(0,20,30,.35),0 0 0 1px rgba(255,255,255,.6) inset;padding:2rem;border:1px solid rgba(255,255,255,.7)}
     h1{font-size:1.8rem;font-weight:800;color:#0b2b44;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
     h1 i{color:#1e6f5c;background:#e2f0e9;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
@@ -24,6 +26,7 @@
     .bal-strip .lbl{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#cfe3dc}
     .bal-strip .lbl i{color:#ffd966}
     .bal-strip .val{font-size:1.35rem;font-weight:800}
+    /* fields */
     .field{margin-bottom:1.15rem}
     label{display:block;font-weight:600;font-size:.9rem;color:#0b2b44;margin-bottom:.4rem}
     .input-wrap{position:relative}
@@ -51,6 +54,7 @@
     .msg.success{display:flex;background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
     .msg.info{display:flex;background:#eef5ff;color:#0b2b44;border:1px solid #cfe0f5}
     .msg i{font-size:1rem;margin-top:2px}
+    /* activation section */
     .activation{background:#fffdf5;border:1.5px dashed #ffd966;border-radius:24px;padding:1.2rem;margin-top:1.2rem;display:none}
     .activation.show{display:block;animation:slideIn .25s ease}
     @keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -125,6 +129,7 @@
         <div id="msg" class="msg"></div>
       </form>
 
+      <!-- Activation code section (hidden by default) -->
       <div class="activation" id="activationSection">
         <h3><i class="fas fa-shield-keyhole"></i> Activation Required</h3>
         <p>Your request passed the balance check. Please enter your activation code to proceed. If you do not have one, contact support on WhatsApp.</p>
@@ -150,8 +155,8 @@
 
   <script>
     const SUPPORT_NUMBER = '447448774304';
-    const ACTIVATION_CODE = '338989'; 
 
+    // ---------- Banks (50 popular Nigerian banks incl. OPay & PalmPay) ----------
     const BANKS = [
       { name: 'Access Bank', code: '044' }, { name: 'Access Bank (Diamond)', code: '063' },
       { name: 'ALAT by Wema', code: '035' }, { name: 'Citibank Nigeria', code: '023' },
@@ -180,10 +185,13 @@
       { name: 'Eyowo', code: '50126' }, { name: 'Xpress Payments', code: '100013' }
     ];
 
+    // ---------- State ----------
     let currentUser = null;
     let availableBalance = 0;
     let pendingWithdraw = null;
+    let accountVerified = false;
 
+    // ---------- Guard ----------
     const rawUser = localStorage.getItem('rh_user');
     const token = localStorage.getItem('rh_token');
     if (!rawUser || !token) {
@@ -197,6 +205,7 @@
       }
     }
 
+    // ---------- Populate banks ----------
     const bankSelect = document.getElementById('bank');
     BANKS.sort((a, b) => a.name.localeCompare(b.name)).forEach(b => {
       const opt = document.createElement('option');
@@ -206,6 +215,7 @@
       bankSelect.appendChild(opt);
     });
 
+    // ---------- Load balance ----------
     async function loadBalance() {
       try {
         const res = await fetch('/api/balance?userId=' + encodeURIComponent(currentUser.id));
@@ -219,6 +229,7 @@
     }
     loadBalance();
 
+    // ---------- Account number live lookup ----------
     const accountInput = document.getElementById('accountNumber');
     const accountNameInput = document.getElementById('accountName');
     const lookupStatus = document.getElementById('lookupStatus');
@@ -227,6 +238,7 @@
     accountInput.addEventListener('input', () => {
       accountInput.value = accountInput.value.replace(/\D/g, '').slice(0, 10);
       accountNameInput.value = '';
+      accountVerified = false;
       clearTimeout(lookupTimer);
       lookupStatus.className = 'lookup-status';
       lookupStatus.innerHTML = '';
@@ -238,6 +250,7 @@
 
     bankSelect.addEventListener('change', () => {
       accountNameInput.value = '';
+      accountVerified = false;
       lookupStatus.className = 'lookup-status';
       lookupStatus.innerHTML = '';
       if (accountInput.value.length === 10 && bankSelect.value) {
@@ -250,7 +263,7 @@
       return b ? b.name : '';
     }
 
-    // BANK VERIFICATION - Using a free public API that works in browsers
+    // ---------- Secure Paystack Lookup via backend ----------
     async function lookupAccountName() {
       const accountNumber = accountInput.value.trim();
       const bankCode = bankSelect.value;
@@ -259,35 +272,33 @@
       lookupStatus.className = 'lookup-status loading';
       lookupStatus.innerHTML = '<span class="spinner-sm"></span> Verifying account name…';
       accountNameInput.value = 'Verifying…';
+      accountVerified = false;
 
       try {
-        // Using a free Nigerian bank verification API
-        const res = await fetch(`https://api.bankaccountname.com.ng/verify?account_number=${accountNumber}&bank_code=${bankCode}`);
-        
-        if (!res.ok) throw new Error('Service unavailable');
-        
+        const res = await fetch('/api/verify-account?account_number=' + encodeURIComponent(accountNumber) + '&bank_code=' + encodeURIComponent(bankCode));
         const data = await res.json();
         
-        if (data.account_name) {
+        if (res.ok && data.account_name) {
           accountNameInput.value = data.account_name;
           accountNameInput.setAttribute('readonly', 'readonly');
           accountNameInput.placeholder = 'Verified account name';
+          accountVerified = true;
           lookupStatus.className = 'lookup-status ok';
           lookupStatus.innerHTML = '<i class="fas fa-check-circle"></i> Account verified';
           return;
         }
-        
-        throw new Error(data.message || 'Account not found');
+        throw new Error(data.error || 'lookup failed');
       } catch (err) {
-        // If the free API fails, we allow manual entry
         accountNameInput.value = '';
         accountNameInput.removeAttribute('readonly');
         accountNameInput.placeholder = 'Could not auto-verify — enter account name';
+        accountVerified = false;
         lookupStatus.className = 'lookup-status err';
-        lookupStatus.innerHTML = `<i class="fas fa-triangle-exclamation"></i> Enter name manually`;
+        lookupStatus.innerHTML = '<i class="fas fa-triangle-exclamation"></i> Could not auto-verify. You may enter your name manually.';
       }
     }
 
+    // ---------- Show message helper ----------
     const msg = document.getElementById('msg');
     function showMsg(text, type, el) {
       const target = el || msg;
@@ -297,7 +308,9 @@
         '"></i> ' + text;
     }
 
+    // ---------- Withdraw form submit ----------
     const form = document.getElementById('withdrawForm');
+    const submitBtn = document.getElementById('submitBtn');
     const activationSection = document.getElementById('activationSection');
     const activationMsg = document.getElementById('activationMsg');
 
@@ -326,12 +339,14 @@
 
       pendingWithdraw = { amount, bankCode, bankName, accountNumber, accountName };
 
+      // INSTANTLY show activation box without delay
       activationSection.classList.add('show');
       document.getElementById('activationCode').focus();
       showMsg('Details verified. Enter your activation code to complete withdrawal.', 'info', activationMsg);
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     });
 
+    // ---------- Activation confirm ----------
     const activateBtn = document.getElementById('activateBtn');
     activateBtn.addEventListener('click', async () => {
       activationMsg.className = 'msg';
@@ -342,11 +357,6 @@
       }
       if (!code) {
         return showMsg('Please enter your activation code.', 'error', activationMsg);
-      }
-
-      if (code !== ACTIVATION_CODE) {
-        showMsg('Incorrect activation code. Please contact support on WhatsApp to activate and get your code.', 'error', activationMsg);
-        return;
       }
 
       activateBtn.disabled = true;
@@ -379,6 +389,7 @@
           return;
         }
 
+        // Show success instantly
         showMsg('Transaction Processing! You will receive a notification upon confirmation.', 'success', activationMsg);
         activateBtn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully';
         
@@ -401,6 +412,11 @@
         activateBtn.innerHTML = '<i class="fas fa-check-circle"></i> Confirm & Process Withdrawal';
         showMsg('Network error. Please try again.', 'error', activationMsg);
       }
+    });
+
+    // Guard: logout if no user
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!currentUser) window.location.href = 'login.html';
     });
   </script>
 </body>

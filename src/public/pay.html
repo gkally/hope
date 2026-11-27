@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activation Fee | Renewed Hope ₦50,000</title>
+  <meta name="theme-color" content="#0b2b44">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e6f5c'/%3E%3Cstop offset='1' stop-color='%230b2b44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffd966' stroke-width='2.5'/%3E%3Ctext x='32' y='38' font-family='Arial' font-size='20' font-weight='bold' fill='%23ffd966' text-anchor='middle'%3E%E2%82%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
+    
+    /* Beautiful Nigerian Background */
+    body{
+      background: 
+        linear-gradient(145deg, rgba(11,43,68,0.92) 0%, rgba(30,111,92,0.85) 100%),
+        url('https://images.unsplash.com/photo-1618828665002-1ec8b0b6f0f6?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+      background-attachment: fixed;
+      min-height:100vh;padding:1.5rem;display:flex;flex-direction:column;align-items:center;
+      position:relative;overflow-x:hidden;
+    }
+
+    .wrap{max-width:560px;width:100%;position:relative;z-index:1}
+
+    /* Card */
+    .card{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:36px;box-shadow:0 25px 50px -12px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.6) inset;padding:2.2rem;border:1px solid rgba(255,255,255,.7);animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    .header-icon{width:64px;height:64px;background:#e2f0e9;color:#1e6f5c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1rem}
+    
+    h1{font-size:1.6rem;font-weight:800;color:#0b2b44;text-align:center;letter-spacing:-.02em;margin-bottom:.4rem}
+    .sub{color:#4c6e84;font-size:.92rem;text-align:center;line-height:1.5;margin-bottom:1.5rem}
+
+    /* Amount Alert */
+    .amount-alert{background:#fdf3e0;border:1px solid #ffe0a3;border-radius:16px;padding:1rem;text-align:center;margin-bottom:1.5rem}
+    .amount-alert span{font-size:.85rem;font-weight:700;color:#b26a00;text-transform:uppercase;letter-spacing:.05em}
+    .amount-alert h2{font-size:1.8rem;font-weight:800;color:#0b2b44;margin-top:.2rem}
+
+    /* Instructions */
+    .steps{background:#f9fcff;border:1px solid #e3eef5;border-radius:20px;padding:1.2rem;margin-bottom:1.5rem}
+    .steps h3{font-size:.95rem;font-weight:800;color:#0b2b44;margin-bottom:.8rem;display:flex;align-items:center;gap:8px}
+    .steps h3 i{color:#1e6f5c}
+    .step{display:flex;gap:.8rem;align-items:flex-start;font-size:.88rem;color:#2d4b63;line-height:1.5;margin-bottom:.8rem}
+    .step:last-child{margin-bottom:0}
+    .step .num{width:22px;height:22px;border-radius:50%;background:#1e6f5c;color:#fff;font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+    /* Form Fields */
+    .field{margin-bottom:1.1rem}
+    label{display:block;font-weight:700;font-size:.85rem;color:#0b2b44;margin-bottom:.4rem}
+    .input-wrap{position:relative}
+    .input-wrap>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#1e6f5c;font-size:1rem;pointer-events:none}
+    input{width:100%;padding:.9rem 1rem .9rem 2.8rem;border-radius:16px;border:2px solid #d7e3ec;background:#f9fcff;font-size:1rem;color:#0b2b44;transition:all .18s;outline:none}
+    input:focus{border-color:#1e6f5c;background:#fff;box-shadow:0 0 0 4px #1e6f5c22}
+
+    .btn{width:100%;border:none;outline:none;cursor:pointer;font-weight:800;font-size:1.1rem;padding:1rem;border-radius:60px;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:all .2s;background:#1e6f5c;color:#fff;box-shadow:0 15px 25px -10px #1e6f5c;border:1px solid #a3d8c7;margin-top:.5rem}
+    .btn:hover:not(:disabled){background:#145a4a;transform:translateY(-2px)}
+    .btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+    .btn.green{background:#25D366;border-color:#b0e9c6;box-shadow:0 15px 25px -10px #25d366b0}
+    .btn.green:hover{background:#1da851}
+
+    /* Account Details Section (Hidden initially) */
+    .account-details{display:none;animation:slideIn .4s ease}
+    .account-details.show{display:block}
+    @keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    .bank-card{background:linear-gradient(135deg,#0b2b44,#1e6f5c);border-radius:24px;padding:1.5rem;color:#fff;position:relative;overflow:hidden;margin-bottom:1.5rem;box-shadow:0 15px 30px -15px #0b2b44aa}
+    .bank-card::before{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:#ffffff10;top:-50px;right:-30px}
+    .bank-card .b-lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#cfe3dc;font-weight:700;margin-bottom:.2rem}
+    .bank-card .b-val{font-size:1.4rem;font-weight:800;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+    .bank-card .b-val:last-child{margin-bottom:0}
+    .copy-btn{background:#ffffff20;border:none;color:#fff;padding:.35rem .7rem;border-radius:8px;font-size:.75rem;cursor:pointer;font-weight:600;transition:background .2s}
+    .copy-btn:hover{background:#ffffff40}
+
+    /* Loading Overlay */
+    .overlay{position:fixed;inset:0;background:rgba(11,43,68,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:9999;padding:1.5rem}
+    .overlay.show{display:flex}
+    .loader-box{background:#fff;border-radius:30px;padding:2.5rem 2rem;text-align:center;max-width:360px;width:100%;box-shadow:0 30px 60px -15px #000;animation:pop .3s ease}
+    @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+    .spinner{width:70px;height:70px;border:6px solid #e2f0e9;border-top-color:#1e6f5c;border-radius:50%;margin:0 auto 1.5rem;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loader-box h3{font-size:1.2rem;color:#0b2b44;margin-bottom:.4rem}
+    .loader-box p{font-size:.9rem;color:#4c6e84;line-height:1.5}
+    .countdown{font-weight:800;color:#1e6f5c}
+
+    @media(max-width:520px){
+      .card{padding:1.6rem}
+      h1{font-size:1.4rem}
+      .bank-card .b-val{font-size:1.2rem}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card">
+      
+      <!-- Header -->
+      <div class="header-icon"><i class="fas fa-shield-keyhole"></i></div>
+      <h1>Account Activation</h1>
+      <p class="sub">To complete your registration and receive your ₦50,000 monthly grant, you must activate your account.</p>
+
+      <!-- Amount Alert -->
+      <div class="amount-alert">
+        <span>Activation Fee</span>
+        <h2>₦5,000</h2>
+      </div>
+
+      <!-- Instructions -->
+      <div class="steps">
+        <h3><i class="fas fa-circle-info"></i> How to activate</h3>
+        <div class="step"><div class="num">1</div><div>Enter your <strong>Full Name</strong> and <strong>Phone Number</strong> below.</div></div>
+        <div class="step"><div class="num">2</div><div>Click "Generate Payment Details" to view the official OPay account.</div></div>
+        <div class="step"><div class="num">3</div><div>Transfer exactly <strong>₦5,000</strong> to the account provided.</div></div>
+        <div class="step"><div class="num">4</div><div>Click <strong>"I Have Paid"</strong> to send your details to our support team on WhatsApp for instant activation.</div></div>
+      </div>
+
+      <!-- Form -->
+      <form id="activationForm">
+        <div class="field">
+          <label>Registered Full Name</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="fullname" placeholder="e.g. Chidi Okonkwo" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <div class="input-wrap">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="phone" placeholder="e.g. 08012345678" required>
+          </div>
+        </div>
+        <button type="submit" class="btn" id="generateBtn">
+          <i class="fas fa-arrow-right"></i> Generate Payment Details
+        </button>
+      </form>
+
+      <!-- Account Details (Shows after form submit) -->
+      <div class="account-details" id="accountDetails">
+        <div class="bank-card">
+          <div class="b-lbl">Bank Name</div>
+          <div class="b-val">OPay</div>
+          
+          <div class="b-lbl">Account Number</div>
+          <div class="b-val">
+            <span>615 724 8288</span>
+            <button class="copy-btn" onclick="copyAccount()"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+          
+          <div class="b-lbl">Account Name</div>
+          <div class="b-val" style="font-size:1.1rem">KABIRAT SARAH LAWRENCE</div>
+        </div>
+
+        <button type="button" class="btn green" id="paidBtn">
+          <i class="fab fa-whatsapp"></i> I Have Paid
+        </button>
+        <p style="text-align:center;font-size:.78rem;color:#4c6e84;margin-top:1rem;line-height:1.4">
+          <i class="fas fa-lock"></i> Your details will be sent securely to support to verify your payment and provide your activation code.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="overlay" id="loadingOverlay">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <h3>Generating Details...</h3>
+      <p>Please wait while we prepare your payment details. <span class="countdown" id="countdown">5</span>s</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('activationForm');
+    const generateBtn = document.getElementById('generateBtn');
+    const accountDetails = document.getElementById('accountDetails');
+    const overlay = document.getElementById('loadingOverlay');
+    const countdownEl = document.getElementById('countdown');
+    const paidBtn = document.getElementById('paidBtn');
+    const SUPPORT_NUMBER = '447448774304';
+
+    // Form Submit -> Loading -> Show Details
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const fullname = document.getElementById('fullname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!fullname || !phone) return alert('Please fill in all fields.');
+
+      // Hide form, show loading
+      form.style.display = 'none';
+      overlay.classList.add('show');
+
+      let remaining = 5;
+      countdownEl.textContent = remaining;
+
+      const timer = setInterval(() => {
+        remaining--;
+        countdownEl.textContent = remaining;
+
+        if (remaining <= 0) {
+          clearInterval(timer);
+          overlay.classList.remove('show');
+          accountDetails.classList.add('show');
+          
+          // Scroll smoothly to the details
+          setTimeout(() => {
+            accountDetails.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 100);
+        }
+      }, 1000);
+    });
+
+    // Copy Account Number
+    function copyAccount() {
+      navigator.clipboard.writeText('6157248288').then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy'; }, 2000);
+      });
+    }
+
+    // I Have Paid -> Open WhatsApp
+    paidBtn.addEventListener('click', () => {
+      const fullname = document.getElementById('fullname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      const message = 
+        `Hello Renewed Hope Support,\n\n` +
+        `I have successfully paid the ₦5,000 activation fee. Please verify my payment and provide my activation code.\n\n` +
+        `👤 Full Name: ${fullname}\n` +
+        `📱 Phone Number: ${phone}\n` +
+        `🏦 Paid To: OPay - 6157248288 (KABIRAT SARAH LAWRENCE)\n` +
+        `💰 Amount: ₦5,000\n\n` +
+        `Thank you!`;
+
+      const url = 'https://wa.me/' + SUPPORT_NUMBER + '?text=' + encodeURIComponent(message);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
