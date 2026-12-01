@@ -154,7 +154,7 @@ app.post('/api/withdraw', async (req, res) => {
     if (!user) return res.status(404).json({ error: 'User not found.' });
 
     // Check the activation code against the database
-    if (!user.activationCode || user.activationCode !== activationCode) {
+    if (!user.activationCode || String(user.activationCode).trim() !== String(activationCode).trim()) {
       return res.status(403).json({ error: 'Invalid activation code. Please contact support.' });
     }
 
@@ -217,7 +217,7 @@ app.post('/api/admin/generate-code', requireAdmin, async (req, res) => {
 
     // Generate a random 6-digit code
     const newCode = Math.floor(100000 + Math.random() * 900000).toString();
-    user.activationCode = newCode;
+    user.activationCode = String(newCode);
     
     await saveUsers(users);
     res.json({ success: true, code: newCode });
