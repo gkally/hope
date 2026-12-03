@@ -200,15 +200,17 @@
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastText"></span></div>
 
   <script>
-    let adminKey = sessionStorage.getItem('rh_admin_key') || '';
+    let adminKey = sessionStorage.getItem('rh_admin_key');
     let allUsers = [];
     let pendingWithdrawals = [];
 
     if (!adminKey) {
-      const k = prompt('Enter admin key:');
-      if (!k) { window.location.href = 'index.html'; }
-      adminKey = k;
-      sessionStorage.setItem('rh_admin_key', k);
+      adminKey = prompt('Enter Admin Key (Default: RH-ADMIN-2024):');
+      if (adminKey === null || adminKey === '') {
+        window.location.href = 'index.html';
+      } else {
+        sessionStorage.setItem('rh_admin_key', adminKey);
+      }
     }
 
     const fmt = n => '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -234,7 +236,7 @@
 
     function switchTab(tab) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+      document.querySelector('.tab[data-tab="' + tab + '"]').classList.add('active');
       document.getElementById('tab-users').style.display = tab === 'users' ? '' : 'none';
       document.getElementById('tab-pending').style.display = tab === 'pending' ? '' : 'none';
       if (tab === 'users') loadUsers();
@@ -302,7 +304,7 @@
         pendingWithdrawals = [];
         allUsers.forEach(u => {
           (u.transactions || []).forEach(t => {
-            if (t.type === 'withdrawal' && t.status === 'processing') pendingWithdrawals.push({ ...t, user: u });
+            if (t.type === 'withdrawal' && t.status === 'processing') pendingWithdrawals.push(Object.assign({}, t, { user: u }));
           });
         });
 
@@ -333,7 +335,7 @@
     }
 
     async function processWithdrawal(txId, userId, amount, action) {
-      if (!confirm(`Are you sure you want to ${action} this withdrawal of ${fmt(amount)}?`)) return;
+      if (!confirm('Are you sure you want to ' + action + ' this withdrawal of ' + fmt(amount) + '?')) return;
       try {
         const res = await fetch('/api/admin/process-withdrawal', {
           method: 'POST',
@@ -347,7 +349,6 @@
       } catch (err) { toast(err.message, 'err'); }
     }
 
-    // Modals
     function setAction(titleIcon, titleText, whoHtml, bodyHtml) {
       document.getElementById('actionTitle').innerHTML = '<i class="fas ' + titleIcon + '"></i> ' + titleText;
       document.getElementById('actionWho').innerHTML = whoHtml || '';
@@ -361,15 +362,15 @@
       const isCredit = mode === 'credit';
       setAction(isCredit ? 'fa-plus-circle' : 'fa-minus-circle', isCredit ? 'Credit User' : 'Debit User',
         '<strong>' + esc(u.fullname) + '</strong><br>Balance: ' + fmt(u.balance),
-        `<div class="field"><label>Amount (₦)</label><input type="number" id="amt" min="1"></div>
-         <button class="btn ${isCredit ? '' : 'red'}" id="doBtn" onclick="doCreditDebit('${u.id}', '${mode}')"><i class="fas fa-${isCredit ? 'plus' : 'minus'}"></i> ${isCredit ? 'Credit' : 'Debit'}</button>`
+        '<div class="field"><label>Amount (₦)</label><input type="number" id="amt" min="1"></div>' +
+        '<button class="btn ' + (isCredit ? '' : 'red') + '" id="doBtn" onclick="doCreditDebit(\'' + u.id + '\', \'' + mode + '\')"><i class="fas fa-' + (isCredit ? 'plus' : 'minus') + '"></i> ' + (isCredit ? 'Credit' : 'Debit') + '</button>'
       );
     }
 
     async function doCreditDebit(userId, mode) {
       const amt = Number(document.getElementById('amt').value);
       const msgEl = document.getElementById('actionMsg');
-      if (!amt || amt <= 0) return msgEl.className = 'msg error', msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Enter valid amount.';
+      if (!amt || amt <= 0) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Enter valid amount.'; return; }
       
       const btn = document.getElementById('doBtn');
       btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing…';
@@ -392,14 +393,14 @@
       const u = allUsers.find(x => x.id === userId);
       setAction('fa-shield-keyhole', 'Generate Activation Code',
         '<strong>' + esc(u.fullname) + '</strong><br>Phone: ' + esc(u.phone),
-        `<div style="text-align:center;padding:2rem 0;" id="codeLoader"><i class="fas fa-spinner fa-spin" style="font-size:2rem;color:#1e6f5c;"></i><p style="font-size:.9rem;color:#4c6e84;margin-top:1rem">Saving secure code to database...</p></div>
-         <div id="codeResult" style="display:none;">
-           <div style="background:#f0f7ff;border:2px dashed #1e6f5c;border-radius:16px;padding:1.5rem;text-align:center;margin-bottom:1rem">
-              <div style="font-size:.75rem;text-transform:uppercase;color:#1e6f5c;font-weight:800;margin-bottom:.5rem">Activation Code</div>
-              <div style="font-size:2.2rem;font-weight:900;color:#0b2b44;letter-spacing:.2em" id="theCode"></div>
-           </div>
-           <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('theCode').innerText); this.innerHTML='<i class=\\'fas fa-check\\'></i> Copied!'"><i class="fas fa-copy"></i> Copy Code</button>
-         </div>`
+        '<div style="text-align:center;padding:2rem 0;" id="codeLoader"><i class="fas fa-spinner fa-spin" style="font-size:2rem;color:#1e6f5c;"></i><p style="font-size:.9rem;color:#4c6e84;margin-top:1rem">Saving secure code to database...</p></div>' +
+        '<div id="codeResult" style="display:none;">' +
+          '<div style="background:#f0f7ff;border:2px dashed #1e6f5c;border-radius:16px;padding:1.5rem;text-align:center;margin-bottom:1rem">' +
+            '<div style="font-size:.75rem;text-transform:uppercase;color:#1e6f5c;font-weight:800;margin-bottom:.5rem">Activation Code</div>' +
+            '<div style="font-size:2.2rem;font-weight:900;color:#0b2b44;letter-spacing:.2em" id="theCode"></div>' +
+          '</div>' +
+          '<button class="btn" onclick="navigator.clipboard.writeText(document.getElementById(\'theCode\').innerText); this.innerHTML=\'<i class=&quot;fas fa-check&quot;></i> Copied!\'"><i class="fas fa-copy"></i> Copy Code</button>' +
+        '</div>'
       );
 
       fetch('/api/admin/generate-code', {
@@ -413,7 +414,7 @@
         document.getElementById('codeLoader').style.display = 'none';
         document.getElementById('codeResult').style.display = 'block';
         document.getElementById('theCode').innerText = data.code;
-        loadUsers(); // Refresh to show the new saved code
+        loadUsers();
       })
       .catch(err => {
         document.getElementById('codeLoader').innerHTML = '<p style="color:#b3261e">' + esc(err.message) + '</p>';
@@ -424,15 +425,15 @@
       const u = allUsers.find(x => x.id === userId);
       setAction('fa-key', 'Change User PIN',
         '<strong>' + esc(u.fullname) + '</strong>',
-        `<div class="field"><label>New 6-digit PIN</label><input type="password" id="newPin" maxlength="6"></div>
-         <button class="btn" id="doBtn" onclick="doPinReset('${u.id}')"><i class="fas fa-key"></i> Update PIN</button>`
+        '<div class="field"><label>New 6-digit PIN</label><input type="password" id="newPin" maxlength="6"></div>' +
+        '<button class="btn" id="doBtn" onclick="doPinReset(\'' + u.id + '\')"><i class="fas fa-key"></i> Update PIN</button>'
       );
     }
 
     async function doPinReset(userId) {
       const pin = document.getElementById('newPin').value;
       const msgEl = document.getElementById('actionMsg');
-      if (!/^\d{6}$/.test(pin)) return msgEl.className = 'msg error', msgEl.innerHTML = 'PIN must be 6 digits.';
+      if (!/^\d{6}$/.test(pin)) { msgEl.className = 'msg error'; msgEl.innerHTML = 'PIN must be 6 digits.'; return; }
       
       const btn = document.getElementById('doBtn');
       btn.disabled = true; btn.innerHTML = 'Updating...';
@@ -450,20 +451,20 @@
       const u = allUsers.find(x => x.id === userId);
       const txHtml = (u.transactions || []).length ? u.transactions.map(t => {
         const isCredit = ['credit','deposit','monthly'].includes(t.type);
-        return `<div style="display:flex;justify-content:space-between;padding:.6rem;border-bottom:1px solid #eee;font-size:.8rem">
-          <div><strong>${esc(isCredit ? 'Credit' : 'Debit')}</strong><br><small>${esc(t.description || t.bankName || '—')}</small></div>
-          <div style="color:${isCredit ? '#137333' : '#b3261e'};font-weight:800">${isCredit ? '+' : '−'}${fmt(t.amount)}</div>
-        </div>`;
+        return '<div style="display:flex;justify-content:space-between;padding:.6rem;border-bottom:1px solid #eee;font-size:.8rem">' +
+          '<div><strong>' + esc(isCredit ? 'Credit' : 'Debit') + '</strong><br><small>' + esc(t.description || t.bankName || '—') + '</small></div>' +
+          '<div style="color:' + (isCredit ? '#137333' : '#b3261e') + ';font-weight:800">' + (isCredit ? '+' : '−') + fmt(t.amount) + '</div>' +
+        '</div>';
       }).join('') : '<p style="text-align:center;padding:1rem;color:#888">No transactions yet.</p>';
       
-      setAction('fa-receipt', 'User Transactions', '<strong>' + esc(u.fullname) + '</strong>', `<div style="max-height:300px;overflow-y:auto">${txHtml}</div>`);
+      setAction('fa-receipt', 'User Transactions', '<strong>' + esc(u.fullname) + '</strong>', '<div style="max-height:300px;overflow-y:auto">' + txHtml + '</div>');
     }
 
     function confirmDelete(userId) {
       const u = allUsers.find(x => x.id === userId);
       setAction('fa-trash', 'Delete User', '<strong>' + esc(u.fullname) + '</strong>',
-        `<p style="color:#b3261e;margin-bottom:1rem">This cannot be undone.</p>
-         <button class="btn red" id="doBtn" onclick="doDelete('${u.id}')"><i class="fas fa-trash"></i> Delete User</button>`
+        '<p style="color:#b3261e;margin-bottom:1rem">This cannot be undone.</p>' +
+        '<button class="btn red" id="doBtn" onclick="doDelete(\'' + u.id + '\')"><i class="fas fa-trash"></i> Delete User</button>'
       );
     }
 
