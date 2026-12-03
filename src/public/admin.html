@@ -127,7 +127,7 @@
     </div>
     <div class="top-actions">
       <div class="admin-chip"><i class="fas fa-user-shield"></i> Administrator</div>
-      <button class="logout" onclick="sessionStorage.removeItem('rh_admin_key'); window.location.href='index.html';"><i class="fas fa-sign-out-alt"></i> Exit</button>
+      <button class="logout" onclick="sessionStorage.removeItem('rh_admin_key'); window.location.href='admin-login.html';"><i class="fas fa-sign-out-alt"></i> Exit</button>
     </div>
   </div>
 
@@ -200,18 +200,14 @@
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastText"></span></div>
 
   <script>
+    // ONLY CHECK SESSION, NO POPUP
     let adminKey = sessionStorage.getItem('rh_admin_key');
+    if (!adminKey) {
+      window.location.href = 'admin-login.html';
+    }
+
     let allUsers = [];
     let pendingWithdrawals = [];
-
-    if (!adminKey) {
-      adminKey = prompt('Enter Admin Key (Default: RH-ADMIN-2024):');
-      if (adminKey === null || adminKey === '') {
-        window.location.href = 'index.html';
-      } else {
-        sessionStorage.setItem('rh_admin_key', adminKey);
-      }
-    }
 
     const fmt = n => '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
