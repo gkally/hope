@@ -28,330 +28,201 @@ function makeTxId() { return 'TX-' + Date.now().toString(36).toUpperCase() + Mat
 function makeUserId() { return 'RH-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase(); }
 
 function requireAdmin(req, res, next) {
-  if (req.headers['x-admin-key'] !== ADMIN_KEY) {
-    return res.status(401).json({ error: 'Unauthorized: invalid admin key.' });
-  }
+  if (req.headers['x-admin-key'] !== ADMIN_KEY) return res.status(401).json({ error: 'Unauthorized' });
   next();
 }
 
 async function loadUsers() {
   try {
-    const res = await fetch(JSONBIN_URL + '/latest', {
-      headers: { 'X-Master-Key': JSONBIN_MASTER_KEY, 'X-Bin-Meta': 'false' }
-    });
+    const res = await fetch(JSONBIN_URL + '/latest', { headers: { 'X-Master-Key': JSONBIN_MASTER_KEY, 'X-Bin-Meta': 'false' } });
     if (res.ok) {
       const data = await res.json();
-      const record = data && (data.record !== undefined ? data.record : data);
-      let users = [];
-      if (Array.isArray(record)) users = record;
-      else if (record && Array.isArray(record.users)) users = record.users;
-      if (Array.isArray(users)) {
-        try { fs.writeFileSync(DB_FILE, JSON.stringify(users, null, 2)); } catch (e) {}
-        return users;
-      }
+      const record = data.record || data;
+      const users = Array.isArray(record) ? record : (record.users || []);
+      try { fs.writeFileSync(DB_FILE, JSON.stringify(users, null, 2)); } catch (e) {}
+      return users;
     }
-  } catch (e) { console.warn('[db] JSONBin load failed, using local backup:', e.message); }
+  } catch (e) {}
   if (!fs.existsSync(DB_FILE)) return [];
-  try { return JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); } catch { return []; }
+  return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
 }
 
 async function saveUsers(users) {
   try { fs.writeFileSync(DB_FILE, JSON.stringify(users, null, 2)); } catch (e) {}
   try {
-    const res = await fetch(JSONBIN_URL, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_MASTER_KEY },
-      body: JSON.stringify({ users })
-    });
-    if (!res.ok) console.warn('[db] JSONBin save returned', res.status);
-  } catch (e) { console.warn('[db] JSONBin save failed:', e.message); }
+    await fetch(JSONBIN_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_MASTER_KEY }, body: JSON.stringify({ users }) });
+  } catch (e) {}
 }
 
-// PUBLIC ROUTES
-app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
+// PUBLIC
+app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
 app.post('/api/register', async (req, res) => {
   try {
-    const { fullname, phone, address, pin } = req.body || {};
-    if (!fullname || !phone || !address || !pin) return res.status(400).json({ error: 'All fields are required.' });
-    if (!/^\d{6}$/.test(String(pin))) return res.status(400).json({ error: 'PIN must be exactly 6 digits.' });
+    const { fullname, phone, address, pin } = req.body;
+    if (!fullname || !phone || !address || !pin) return res.status(400).json({ error: 'All fields required.' });
     const users = await loadUsers();
-    if (users.find(u => u.phone === phone)) return res.status(409).json({ error: 'This phone number is already registered.' });
-    const user = { id: makeUserId(), fullname: String(fullname).trim(), phone: String(phone).trim(), address: String(address).trim(), pinHash: hashPin(pin), createdAt: new Date().toISOString(), balance: 0, monthlyAmount: 50000, transactions: [], activationCode: null };
+    if (users.find(u => u.phone === phone)) return res.status(409).json({ error: 'Phone already registered.' });
+    const user = { id: makeUserId(), fullname, phone, address, pinHash: hashPin(pin), balance: 0, transactions: [], activationCode: null };
     users.push(user);
     await saveUsers(users);
-    res.json({ success: true, token: makeToken(), user: { id: user.id, fullname: user.fullname, phone: user.phone, address: user.address } });
-  } catch (e) { res.status(500).json({ error: 'Registration failed: ' + e.message }); }
+    res.json({ success: true, token: makeToken(), user: { id: user.id, fullname, phone, address } });
+  } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
 app.post('/api/login', async (req, res) => {
   try {
-    const { phone, pin } = req.body || {};
-    if (!phone || !pin) return res.status(400).json({ error: 'Phone and PIN are required.' });
+    const { phone, pin } = req.body;
     const users = await loadUsers();
     const user = users.find(u => u.phone === phone);
-    if (!user || user.pinHash !== hashPin(pin)) return res.status(401).json({ error: 'Invalid phone number or PIN.' });
+    if (!user || user.pinHash !== hashPin(pin)) return res.status(401).json({ error: 'Invalid credentials.' });
     res.json({ success: true, token: makeToken(), user: { id: user.id, fullname: user.fullname, phone: user.phone, address: user.address } });
-  } catch (e) { res.status(500).json({ error: 'Login failed: ' + e.message }); }
+  } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
 app.get('/api/balance', async (req, res) => {
-  try {
-    const { userId } = req.query;
-    if (!userId) return res.status(400).json({ error: 'userId is required.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === userId);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    res.json({ balance: user.balance || 0, monthlyAmount: user.monthlyAmount || 50000 });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  const users = await loadUsers();
+  const user = users.find(u => u.id === req.query.userId);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  res.json({ balance: user.balance || 0 });
 });
 
 app.get('/api/transactions', async (req, res) => {
+  const users = await loadUsers();
+  const user = users.find(u => u.id === req.query.userId);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  res.json({ balance: user.balance || 0, transactions: user.transactions || [] });
+});
+
+app.get('/api/verify-account', async (req, res) => {
   try {
-    const { userId } = req.query;
-    if (!userId) return res.status(400).json({ error: 'userId is required.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === userId);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    res.json({ balance: user.balance || 0, transactions: user.transactions || [] });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+    const { account_number, bank_code } = req.query;
+    const r = await fetch(`https://api.paystack.co/bank/resolve?account_number=${account_number}&bank_code=${bank_code}`, { headers: { 'Authorization': `Bearer ${PAYSTACK_SECRET}` } });
+    const data = await r.json();
+    if (data.status) return res.json({ account_name: data.data.account_name });
+    return res.status(400).json({ error: data.message });
+  } catch (err) { res.status(500).json({ error: 'Network error.' }); }
 });
 
 app.post('/api/withdraw', async (req, res) => {
   try {
-    const { userId, amount, bankCode, bankName, accountNumber, accountName, activationCode } = req.body || {};
-    if (!userId || !amount || !bankCode || !accountNumber || !activationCode) return res.status(400).json({ error: 'Missing details.' });
+    const { userId, amount, bankCode, bankName, accountNumber, accountName, activationCode } = req.body;
     const users = await loadUsers();
     const user = users.find(u => u.id === userId);
+    
     if (!user) return res.status(404).json({ error: 'User not found.' });
 
-    // FIXED: STRICT STRING COMPARISON FOR ACTIVATION CODE
-    const savedCode = String(user.activationCode || '').trim();
-    const providedCode = String(activationCode || '').trim();
+    // STRICT ACTIVATION CODE MATCH
+    const dbCode = String(user.activationCode || '').trim();
+    const inputCode = String(activationCode || '').trim();
 
-    if (!savedCode || savedCode !== providedCode) {
+    if (!dbCode || dbCode !== inputCode) {
       return res.status(403).json({ error: 'Invalid activation code. Please contact support.' });
     }
 
     const amt = Number(amount);
-    if (!Number.isFinite(amt) || amt <= 0) return res.status(400).json({ error: 'Invalid amount.' });
-    if (amt > (user.balance || 0)) return res.status(400).json({ error: 'Insufficient funds.' });
+    if (amt > user.balance) return res.status(400).json({ error: 'Insufficient funds.' });
 
-    user.balance = (user.balance || 0) - amt;
-    
-    user.transactions = user.transactions || [];
-    const tx = { id: makeTxId(), type: 'withdrawal', amount: amt, bankName: bankName || '', bankCode: bankCode || '', accountNumber: accountNumber || '', accountName: accountName || '', status: 'processing', createdAt: new Date().toISOString() };
-    user.transactions.unshift(tx);
+    user.balance -= amt;
+    user.transactions.unshift({
+      id: makeTxId(), type: 'withdrawal', amount: amt, bankName, bankCode, accountNumber, accountName, status: 'processing', createdAt: new Date().toISOString()
+    });
+
     await saveUsers(users);
-    res.json({ success: true, balance: user.balance, transaction: tx });
-  } catch (e) { res.status(500).json({ error: 'Withdrawal failed: ' + e.message }); }
-});
-
-app.get('/api/verify-account', async (req, res) => {
-  const { account_number, bank_code } = req.query;
-  if (!account_number || !bank_code) return res.status(400).json({ error: 'Missing details.' });
-  try {
-    const response = await fetch(`https://api.paystack.co/bank/resolve?account_number=${account_number}&bank_code=${bank_code}`, { headers: { 'Authorization': `Bearer ${PAYSTACK_SECRET}` } });
-    const data = await response.json();
-    if (data.status && data.data && data.data.account_name) return res.json({ account_name: data.data.account_name });
-    return res.status(400).json({ error: data.message || 'Account not found.' });
-  } catch (err) { return res.status(500).json({ error: 'Network error.' }); }
-});
-
-app.get('/api/news', async (req, res) => {
-  try {
-    const r = await fetch('https://gnews.io/api/v4/top-headlines?category=general&lang=en&country=ng&max=10&apikey=demo');
-    if (!r.ok) throw new Error('upstream');
-    const data = await r.json();
-    res.json({ articles: (data.articles || []).map(a => ({ title: a.title, description: a.description, url: a.url, source: (a.source && a.source.name) || 'News', publishedAt: a.publishedAt, urlToImage: a.image })) });
-  } catch (e) { res.status(502).json({ error: 'News temporarily unavailable.', articles: [] }); }
-});
-
-// ADMIN ROUTES
-app.post('/api/admin/generate-code', requireAdmin, async (req, res) => {
-  try {
-    const { userId } = req.body || {};
-    if (!userId) return res.status(400).json({ error: 'userId is required.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === userId);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    const newCode = String(Math.floor(100000 + Math.random() * 900000));
-    user.activationCode = newCode;
-    await saveUsers(users);
-    res.json({ success: true, code: newCode });
+    res.json({ success: true, balance: user.balance });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ADMIN
 app.get('/api/admin/users', requireAdmin, async (req, res) => {
-  try {
-    const users = (await loadUsers()).map(u => ({ id: u.id, fullname: u.fullname, phone: u.phone, address: u.address, balance: u.balance || 0, monthlyAmount: u.monthlyAmount || 50000, createdAt: u.createdAt, transactions: u.transactions || [], activationCode: u.activationCode }));
-    res.json({ users, count: users.length });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  res.json({ users: await loadUsers() });
+});
+
+app.post('/api/admin/generate-code', requireAdmin, async (req, res) => {
+  const { userId } = req.body;
+  const users = await loadUsers();
+  const user = users.find(u => u.id === userId);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+
+  // SAVE AS STRICT STRING
+  const newCode = String(Math.floor(100000 + Math.random() * 900000));
+  user.activationCode = newCode;
+  
+  await saveUsers(users);
+  res.json({ success: true, code: newCode });
 });
 
 app.post('/api/admin/credit', requireAdmin, async (req, res) => {
-  try {
-    const { userId, amount, description } = req.body || {};
-    const amt = Number(amount);
-    if (!userId || !Number.isFinite(amt) || amt <= 0) return res.status(400).json({ error: 'Invalid details.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === userId);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    user.balance = Number(user.balance || 0) + amt;
-    user.transactions = user.transactions || [];
-    user.transactions.unshift({ id: makeTxId(), type: 'credit', amount: amt, description: description || 'Manual credit by admin', status: 'completed', createdAt: new Date().toISOString() });
-    await saveUsers(users);
-    res.json({ success: true, balance: user.balance });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  const { userId, amount, description } = req.body;
+  const users = await loadUsers();
+  const user = users.find(u => u.id === userId);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  const amt = Number(amount);
+  user.balance += amt;
+  user.transactions.unshift({ id: makeTxId(), type: 'credit', amount: amt, description, status: 'completed', createdAt: new Date().toISOString() });
+  await saveUsers(users);
+  res.json({ success: true, balance: user.balance });
 });
 
 app.post('/api/admin/debit', requireAdmin, async (req, res) => {
-  try {
-    const { userId, amount, description } = req.body || {};
-    const amt = Number(amount);
-    if (!userId || !Number.isFinite(amt) || amt <= 0) return res.status(400).json({ error: 'Invalid details.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === userId);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    if (Number(user.balance || 0) < amt) return res.status(400).json({ error: 'User balance is lower than debit amount.' });
-    user.balance = Number(user.balance || 0) - amt;
-    user.transactions = user.transactions || [];
-    user.transactions.unshift({ id: makeTxId(), type: 'debit', amount: amt, description: description || 'Manual debit by admin', status: 'completed', createdAt: new Date().toISOString() });
-    await saveUsers(users);
-    res.json({ success: true, balance: user.balance });
-  } catch (e) { res.status(500).json({ error: e.message }); }
-});
-
-app.post('/api/admin/credit-by-identifier', requireAdmin, async (req, res) => {
-  try {
-    const { identifier, amount, description } = req.body || {};
-    const amt = Number(amount);
-    if (!identifier || !Number.isFinite(amt) || amt <= 0) return res.status(400).json({ error: 'Invalid details.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === identifier || u.phone === identifier);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    user.balance = Number(user.balance || 0) + amt;
-    user.transactions = user.transactions || [];
-    user.transactions.unshift({ id: makeTxId(), type: 'credit', amount: amt, description: description || 'Manual credit by admin', status: 'completed', createdAt: new Date().toISOString() });
-    await saveUsers(users);
-    res.json({ success: true, balance: user.balance, user: { id: user.id, fullname: user.fullname, phone: user.phone } });
-  } catch (e) { res.status(500).json({ error: e.message }); }
-});
-
-app.post('/api/admin/debit-by-identifier', requireAdmin, async (req, res) => {
-  try {
-    const { identifier, amount, description } = req.body || {};
-    const amt = Number(amount);
-    if (!identifier || !Number.isFinite(amt) || amt <= 0) return res.status(400).json({ error: 'Invalid details.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === identifier || u.phone === identifier);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    if (Number(user.balance || 0) < amt) return res.status(400).json({ error: 'User balance is lower than debit amount.' });
-    user.balance = Number(user.balance || 0) - amt;
-    user.transactions = user.transactions || [];
-    user.transactions.unshift({ id: makeTxId(), type: 'debit', amount: amt, description: description || 'Manual debit by admin', status: 'completed', createdAt: new Date().toISOString() });
-    await saveUsers(users);
-    res.json({ success: true, balance: user.balance, user: { id: user.id, fullname: user.fullname, phone: user.phone } });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  const { userId, amount, description } = req.body;
+  const users = await loadUsers();
+  const user = users.find(u => u.id === userId);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  const amt = Number(amount);
+  user.balance -= amt;
+  user.transactions.unshift({ id: makeTxId(), type: 'debit', amount: amt, description, status: 'completed', createdAt: new Date().toISOString() });
+  await saveUsers(users);
+  res.json({ success: true, balance: user.balance });
 });
 
 app.post('/api/admin/reset-pin', requireAdmin, async (req, res) => {
-  try {
-    const { userId, pin } = req.body || {};
-    if (!userId || !pin || !/^\d{6}$/.test(String(pin))) return res.status(400).json({ error: 'Valid userId and 6-digit PIN required.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === userId);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    user.pinHash = hashPin(pin);
-    await saveUsers(users);
-    res.json({ success: true });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  const { userId, pin } = req.body;
+  const users = await loadUsers();
+  const user = users.find(u => u.id === userId);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  user.pinHash = hashPin(pin);
+  await saveUsers(users);
+  res.json({ success: true });
 });
 
 app.post('/api/admin/delete-user', requireAdmin, async (req, res) => {
-  try {
-    const { userId } = req.body || {};
-    if (!userId) return res.status(400).json({ error: 'userId required.' });
-    const users = await loadUsers();
-    const idx = users.findIndex(u => u.id === userId);
-    if (idx === -1) return res.status(404).json({ error: 'User not found.' });
-    const [removed] = users.splice(idx, 1);
-    await saveUsers(users);
-    res.json({ success: true, removed: { id: removed.id, fullname: removed.fullname } });
-  } catch (e) { res.status(500).json({ error: e.message }); }
-});
-
-app.post('/api/admin/bulk-credit', requireAdmin, async (req, res) => {
-  try {
-    const { amount, description } = req.body || {};
-    const amt = Number(amount);
-    if (!Number.isFinite(amt) || amt <= 0) return res.status(400).json({ error: 'Positive amount required.' });
-    const users = await loadUsers();
-    const now = new Date().toISOString();
-    users.forEach(u => {
-      u.balance = Number(u.balance || 0) + amt;
-      u.transactions = u.transactions || [];
-      u.transactions.unshift({ id: makeTxId(), type: 'monthly', amount: amt, description: description || 'Renewed Hope Monthly Support', status: 'completed', createdAt: now });
-    });
-    await saveUsers(users);
-    res.json({ success: true, count: users.length, amount: amt });
-  } catch (e) { res.status(500).json({ error: e.message }); }
-});
-
-app.get('/api/admin/transactions', requireAdmin, async (req, res) => {
-  try {
-    const users = await loadUsers();
-    const all = [];
-    users.forEach(u => {
-      (u.transactions || []).forEach(t => { all.push(Object.assign({}, t, { userId: u.id, userName: u.fullname, userPhone: u.phone })); });
-    });
-    all.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    res.json({ transactions: all, count: all.length });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  const { userId } = req.body;
+  let users = await loadUsers();
+  users = users.filter(u => u.id !== userId);
+  await saveUsers(users);
+  res.json({ success: true });
 });
 
 app.post('/api/admin/process-withdrawal', requireAdmin, async (req, res) => {
-  try {
-    const { userId, transactionId, action } = req.body || {};
-    if (!userId || !transactionId || !action) return res.status(400).json({ error: 'Missing required details.' });
-    const users = await loadUsers();
-    const user = users.find(u => u.id === userId);
-    if (!user) return res.status(404).json({ error: 'User not found.' });
-    user.transactions = user.transactions || [];
-    const tx = user.transactions.find(t => t.id === transactionId);
-    if (!tx) return res.status(404).json({ error: 'Transaction not found.' });
-    if (tx.status !== 'processing') return res.status(400).json({ error: 'Transaction is already ' + tx.status });
-    if (action === 'approve') { tx.status = 'completed'; }
-    else if (action === 'decline') { tx.status = 'failed'; user.balance = Number(user.balance || 0) + Number(tx.amount); }
-    else { return res.status(400).json({ error: 'Invalid action.' }); }
-    await saveUsers(users);
-    res.json({ success: true, status: tx.status, balance: user.balance });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  const { userId, transactionId, action } = req.body;
+  const users = await loadUsers();
+  const user = users.find(u => u.id === userId);
+  const tx = user.transactions.find(t => t.id === transactionId);
+  
+  if (action === 'approve') {
+    tx.status = 'completed';
+  } else {
+    tx.status = 'failed';
+    user.balance += tx.amount;
+  }
+  await saveUsers(users);
+  res.json({ success: true });
 });
 
-// FALLBACK ROUTES
-const PAGES = ['index.html','register.html','login.html','dashboard.html','withdraw.html','history.html','news.html','admin.html','claim.html','activation.html','admin-login.html'];
-PAGES.forEach(page => {
-  app.get('/' + page, (req, res) => {
-    const file = path.join(PUBLIC_DIR, page);
-    if (fs.existsSync(file)) return res.sendFile(file);
-    res.status(404).send('Missing: ' + page);
+app.post('/api/admin/bulk-credit', requireAdmin, async (req, res) => {
+  const { amount } = req.body;
+  const users = await loadUsers();
+  const amt = Number(amount);
+  users.forEach(u => {
+    u.balance += amt;
+    u.transactions.unshift({ id: makeTxId(), type: 'monthly', amount: amt, description: 'Renewed Hope Support', status: 'completed', createdAt: new Date().toISOString() });
   });
+  await saveUsers(users);
+  res.json({ success: true, count: users.length });
 });
 
-app.get('/', (req, res) => {
-  const file = path.join(PUBLIC_DIR, 'index.html');
-  if (fs.existsSync(file)) return res.sendFile(file);
-  res.status(404).send('Missing index.html');
-});
+// SPA Fallback
+app.use((req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
 
-app.use((req, res) => { res.status(404).send('Not found'); });
-
-app.listen(PORT, () => {
-  console.log('==========================================');
-  console.log(' Renewed Hope server is running');
-  console.log(' URL:        http://localhost:' + PORT);
-  console.log(' Public dir: ' + PUBLIC_DIR);
-  console.log(' Admin key:  ' + ADMIN_KEY);
-  console.log('==========================================');
-});
+app.listen(PORT, () => console.log('Server running on port ' + PORT));

@@ -4,13 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel | Renewed Hope ₦50,000</title>
-  <meta name="theme-color" content="#0b2b44">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b3261e'/%3E%3Cstop offset='1' stop-color='%230b2b44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffd966' stroke-width='2.5'/%3E%3Ctext x='32' y='38' font-family='Arial' font-size='20' font-weight='bold' fill='%23ffd966' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
     body{background:#f0f4f9;min-height:100vh;color:#0b2b44}
-    /* top bar */
     .topbar{background:linear-gradient(135deg,#0b2b44,#1e3a5f);color:#fff;padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:0 6px 20px -10px #0b2b44aa;position:sticky;top:0;z-index:40}
     .brand{display:flex;align-items:center;gap:10px}
     .brand .logo{width:42px;height:42px;border-radius:50%;background:#ffd966;color:#0b2b44;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;border:2px solid #fff3c4}
@@ -21,9 +19,7 @@
     .admin-chip i{color:#ffd966}
     .logout{background:#b3261e;border:none;color:#fff;font-weight:700;font-size:.78rem;padding:.5rem .9rem;border-radius:50px;cursor:pointer;display:flex;align-items:center;gap:6px}
     .logout:hover{background:#8f1d17}
-    /* main */
     .main{max-width:1200px;margin:0 auto;padding:1.4rem}
-    /* stat cards */
     .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.4rem}
     .stat{background:#fff;border-radius:22px;padding:1.1rem 1.2rem;box-shadow:0 10px 24px -18px #0b2b4455;border:1px solid #e3eef5;position:relative;overflow:hidden}
     .stat .lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#4c6e84;display:flex;align-items:center;gap:6px}
@@ -33,18 +29,15 @@
     .stat.balance .ic{background:#e8f0fb;color:#1e3a5f}
     .stat.withdraw .ic{background:#fdf3e0;color:#b26a00}
     .stat.pending .ic{background:#fdecea;color:#b3261e}
-    /* tabs */
     .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
     .tab{background:#fff;border:1.5px solid #d7e3ec;color:#2d4b63;font-weight:700;font-size:.82rem;padding:.55rem 1rem;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
     .tab:hover{border-color:#1e6f5c;color:#1e6f5c}
     .tab.active{background:#0b2b44;border-color:#0b2b44;color:#fff;box-shadow:0 10px 20px -12px #0b2b44aa}
     .tab.active i{color:#ffd966}
-    /* panel */
     .panel{background:#fff;border-radius:26px;padding:1.4rem;box-shadow:0 14px 30px -22px #0b2b4455;border:1px solid #e3eef5}
     .panel h2{font-size:1.15rem;color:#0b2b44;margin-bottom:.2rem;display:flex;align-items:center;gap:8px}
     .panel h2 i{color:#1e6f5c;background:#e2f0e9;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
     .panel .hint{font-size:.82rem;color:#4c6e84;margin-bottom:1rem}
-    /* search */
     .toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
     .search-wrap{position:relative;flex:1;min-width:200px}
     .search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8aa4b8;font-size:.9rem}
@@ -52,7 +45,6 @@
     .search-wrap input:focus{border-color:#1e6f5c;background:#fff;box-shadow:0 0 0 4px #1e6f5c22}
     .refresh{background:#fff;border:1.5px solid #d7e3ec;color:#1e6f5c;font-weight:700;font-size:.82rem;padding:.6rem .9rem;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
     .refresh:hover{background:#f0f7ff;border-color:#1e6f5c}
-    /* user cards */
     .users{display:flex;flex-direction:column;gap:.8rem}
     .user{background:#f9fcff;border:1px solid #e3eef5;border-radius:20px;padding:1rem 1.1rem;display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;transition:all .15s}
     .user:hover{border-color:#cfe3dc;box-shadow:0 10px 22px -18px #0b2b4455}
@@ -80,7 +72,6 @@
     .abtn.del:hover{background:#fdecea}
     .abtn.code{background:#e2f0e9;color:#1e6f5c;border:1px solid #b7e1c1}
     .abtn.code:hover{background:#cdeed8}
-    /* pending cards */
     .pending-item{background:#fff;border:1px solid #e3eef5;border-left:4px solid #b26a00;border-radius:16px;padding:1rem;margin-bottom:.8rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 5px 15px -10px #0b2b4433}
     .pending-item .p-info{flex:1;min-width:200px}
     .pending-item h4{font-size:.95rem;color:#0b2b44;font-weight:800;display:flex;align-items:center;gap:6px}
@@ -92,7 +83,6 @@
     .p-btn.approve:hover{background:#cdeed8;transform:scale(1.02)}
     .p-btn.decline{background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
     .p-btn.decline:hover{background:#fbd6d2;transform:scale(1.02)}
-    /* modal */
     .overlay{position:fixed;inset:0;background:rgba(11,43,68,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:90;overflow-y:auto}
     .overlay.show{display:flex}
     .modal{background:#fff;width:100%;max-width:440px;border-radius:26px;padding:1.6rem;box-shadow:0 30px 60px -15px #0b2b44aa;position:relative;animation:pop .22s ease;margin:auto}
@@ -106,8 +96,6 @@
     .msg{margin-top:.9rem;padding:.7rem .9rem;border-radius:12px;font-size:.85rem;display:none;align-items:flex-start;gap:7px;line-height:1.4}
     .msg.error{display:flex;background:#fdecea;color:#b3261e;border:1px solid #f5c6c2}
     .msg.success{display:flex;background:#e6f4ea;color:#137333;border:1px solid #b7e1c1}
-    .msg.info{display:flex;background:#eef5ff;color:#0b2b44;border:1px solid #cfe0f5}
-    /* form fields inside modals */
     .field{margin-bottom:1rem}
     label{display:block;font-weight:700;font-size:.82rem;color:#0b2b44;margin-bottom:.35rem}
     input{width:100%;padding:.7rem .9rem;border-radius:12px;border:1.5px solid #d7e3ec;background:#f9fcff;font-size:.9rem;color:#0b2b44;outline:none;transition:all .15s}
@@ -117,12 +105,10 @@
     .btn:disabled{opacity:.65;cursor:not-allowed}
     .btn.red{background:#b3261e;box-shadow:0 10px 20px -12px #b3261e}
     .btn.red:hover:not(:disabled){background:#8f1d17}
-    /* empty & loading */
     .loading,.empty{padding:2.4rem 1rem;text-align:center;color:#4c6e84;font-size:.9rem}
     .spinner{width:30px;height:30px;border:4px solid #e2f0e9;border-top-color:#1e6f5c;border-radius:50%;animation:spin .9s linear infinite;margin:0 auto .6rem}
     @keyframes spin{to{transform:rotate(360deg)}}
     .empty i{font-size:2rem;color:#b8d0e0;display:block;margin-bottom:.5rem}
-    /* toast */
     .toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(120%);background:#0b2b44;color:#fff;padding:.85rem 1.3rem;border-radius:14px;font-size:.88rem;font-weight:600;box-shadow:0 18px 34px -12px #0b2b44aa;display:flex;align-items:center;gap:8px;z-index:120;transition:transform .3s ease;max-width:92%}
     .toast.show{transform:translateX(-50%) translateY(0)}
     .toast.ok{background:#137333}
@@ -131,7 +117,6 @@
   </style>
 </head>
 <body>
-  <!-- Top bar -->
   <div class="topbar">
     <div class="brand">
       <div class="logo">A</div>
@@ -142,12 +127,11 @@
     </div>
     <div class="top-actions">
       <div class="admin-chip"><i class="fas fa-user-shield"></i> Administrator</div>
-      <button class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Exit</button>
+      <button class="logout" onclick="sessionStorage.removeItem('rh_admin_key'); window.location.href='index.html';"><i class="fas fa-sign-out-alt"></i> Exit</button>
     </div>
   </div>
 
   <div class="main">
-    <!-- Stats -->
     <div class="stats">
       <div class="stat total">
         <div class="ic"><i class="fas fa-users"></i></div>
@@ -171,69 +155,41 @@
       </div>
     </div>
 
-    <!-- Tabs -->
     <div class="tabs">
-      <button class="tab active" data-tab="users"><i class="fas fa-users-cog"></i> Manage Users</button>
-      <button class="tab" data-tab="pending"><i class="fas fa-hourglass-half"></i> Pending Withdrawals</button>
-      <button class="tab" data-tab="bulk"><i class="fas fa-bolt"></i> Bulk Credit</button>
+      <button class="tab active" data-tab="users" onclick="switchTab('users')"><i class="fas fa-users-cog"></i> Manage Users</button>
+      <button class="tab" data-tab="pending" onclick="switchTab('pending')"><i class="fas fa-hourglass-half"></i> Pending Withdrawals</button>
     </div>
 
-    <!-- USERS TAB -->
     <div class="panel" id="tab-users">
       <h2><i class="fas fa-users-cog"></i> Manage Users</h2>
       <p class="hint">Credit, debit, reset PIN, generate activation codes, view transactions, or delete users.</p>
       <div class="toolbar">
         <div class="search-wrap">
           <i class="fas fa-search"></i>
-          <input type="text" id="searchUsers" placeholder="Search by name, phone, or user ID…">
+          <input type="text" id="searchUsers" placeholder="Search by name, phone, or user ID…" oninput="renderUsers()">
         </div>
-        <button class="refresh" id="refreshUsers"><i class="fas fa-rotate-right"></i> Refresh</button>
+        <button class="refresh" onclick="loadUsers()"><i class="fas fa-rotate-right"></i> Refresh</button>
       </div>
       <div class="users" id="usersList">
         <div class="loading"><div class="spinner"></div> Loading users…</div>
       </div>
     </div>
 
-    <!-- PENDING WITHDRAWALS TAB -->
     <div class="panel" id="tab-pending" style="display:none">
       <h2><i class="fas fa-hourglass-half"></i> Pending Withdrawals</h2>
       <p class="hint">Approve to mark as successful, or decline to reverse the amount back to the user's balance.</p>
       <div class="toolbar">
-        <button class="refresh" id="refreshPending"><i class="fas fa-rotate-right"></i> Refresh</button>
+        <button class="refresh" onclick="loadPending()"><i class="fas fa-rotate-right"></i> Refresh</button>
       </div>
       <div id="pendingList">
         <div class="loading"><div class="spinner"></div> Loading pending requests…</div>
       </div>
     </div>
-
-    <!-- BULK CREDIT TAB -->
-    <div class="panel" id="tab-bulk" style="display:none">
-      <h2><i class="fas fa-bolt"></i> Bulk Credit</h2>
-      <p class="hint">Credit all users at once (e.g. monthly ₦50,000 disbursement) or a single user by ID.</p>
-      <div style="background:#fffdf5;border:1.5px dashed #ffd966;border-radius:22px;padding:1.2rem;margin-bottom:1.2rem">
-        <h3 style="font-size:.98rem;color:#0b2b44;margin-bottom:.2rem"><i class="fas fa-bolt" style="color:#b26a00"></i> Monthly Support Disbursement</h3>
-        <p style="font-size:.8rem;color:#4c6e84;margin-bottom:.9rem">Credit every registered user with the monthly support amount in one click.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;align-items:end">
-          <div class="field" style="margin:0"><label>Amount per user (₦)</label><input type="number" id="bulkAmount" value="50000" min="1" step="1"></div>
-          <div class="field" style="margin:0"><label>Description</label><input type="text" id="bulkDesc" value="Renewed Hope Monthly Support" maxlength="120"></div>
-          <button class="btn" id="bulkCreditBtn" style="height:44px;width:auto;padding:0 1.2rem"><i class="fas fa-users"></i> Credit All</button>
-        </div>
-      </div>
-      <div style="max-width:420px">
-        <label style="display:block;font-weight:700;font-size:.82rem;color:#0b2b44;margin-bottom:.35rem">Credit a single user by ID or phone</label>
-        <input type="text" id="singleCreditId" placeholder="User ID (e.g. RH-XXXX) or phone number">
-        <div style="display:flex;gap:.5rem;margin-top:.6rem">
-          <input type="number" id="singleCreditAmount" placeholder="Amount ₦" min="1">
-          <button class="btn" id="singleCreditBtn" style="width:auto;padding:0 1.2rem"><i class="fas fa-plus"></i> Credit</button>
-        </div>
-      </div>
-    </div>
   </div>
 
-  <!-- Generic Action Modal -->
   <div class="overlay" id="actionOverlay">
     <div class="modal">
-      <button class="close" id="closeAction"><i class="fas fa-times"></i></button>
+      <button class="close" onclick="document.getElementById('actionOverlay').classList.remove('show')"><i class="fas fa-times"></i></button>
       <h2 id="actionTitle"><i class="fas fa-edit"></i> Action</h2>
       <div class="who" id="actionWho"></div>
       <div id="actionBody"></div>
@@ -244,72 +200,55 @@
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastText"></span></div>
 
   <script>
-    // ===== CONFIG =====
     let adminKey = sessionStorage.getItem('rh_admin_key') || '';
     let allUsers = [];
-    let activeTab = 'users';
     let pendingWithdrawals = [];
 
-    // ===== Guard =====
     if (!adminKey) {
-      const k = prompt('Enter admin key to access the panel:');
-      if (!k) { window.location.href = 'index.html'; throw new Error('no key'); }
+      const k = prompt('Enter admin key:');
+      if (!k) { window.location.href = 'index.html'; }
       adminKey = k;
       sessionStorage.setItem('rh_admin_key', k);
     }
 
-    // ===== Helpers =====
     const fmt = n => '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const initials = name => (name || 'U').trim().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
-    const dateFmt = iso => { try { return new Date(iso).toLocaleString('en-NG', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); } catch { return iso; } };
-    
+    const dateFmt = iso => { try { return new Date(iso).toLocaleString('en-NG', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }); } catch { return iso; } };
+
     function toast(msg, type) {
       const el = document.getElementById('toast');
       el.className = 'toast show ' + (type || '');
       document.getElementById('toastText').textContent = msg;
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.className = 'toast ' + (type || ''), 3000);
+      setTimeout(() => el.className = 'toast ' + (type || ''), 3000);
     }
 
     async function api(path, opts = {}) {
       const headers = Object.assign({ 'x-admin-key': adminKey }, opts.headers || {});
-      if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+      if (opts.body) headers['Content-Type'] = 'application/json';
       const res = await fetch(path, Object.assign({}, opts, { headers }));
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Request failed');
       return data;
     }
 
-    // ===== Tabs =====
-    document.querySelectorAll('.tab').forEach(t => {
-      t.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-        t.classList.add('active');
-        activeTab = t.dataset.tab;
-        ['users','pending','bulk'].forEach(name => {
-          document.getElementById('tab-' + name).style.display = (name === activeTab) ? '' : 'none';
-        });
-        if (activeTab === 'users') loadUsers();
-        if (activeTab === 'pending') loadPending();
-      });
-    });
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+      document.getElementById('tab-users').style.display = tab === 'users' ? '' : 'none';
+      document.getElementById('tab-pending').style.display = tab === 'pending' ? '' : 'none';
+      if (tab === 'users') loadUsers();
+      if (tab === 'pending') loadPending();
+    }
 
-    // ===== Logout =====
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      sessionStorage.removeItem('rh_admin_key');
-      window.location.href = 'index.html';
-    });
-
-    // ===== Load Users =====
     async function loadUsers() {
       const list = document.getElementById('usersList');
       list.innerHTML = '<div class="loading"><div class="spinner"></div> Loading users…</div>';
       try {
         const data = await api('/api/admin/users');
         allUsers = data.users || [];
-        
         document.getElementById('statUsers').textContent = allUsers.length;
+        
         let totalBal = 0, totalDebit = 0;
         allUsers.forEach(u => {
           totalBal += Number(u.balance || 0);
@@ -321,12 +260,6 @@
         document.getElementById('statDebit').textContent = fmt(totalDebit);
         renderUsers();
       } catch (err) {
-        if (String(err.message).toLowerCase().includes('admin')) {
-          sessionStorage.removeItem('rh_admin_key');
-          alert('Admin key invalid. Redirecting…');
-          window.location.href = 'index.html';
-          return;
-        }
         list.innerHTML = '<div class="empty"><i class="fas fa-circle-exclamation"></i> ' + esc(err.message) + '</div>';
       }
     }
@@ -335,72 +268,41 @@
       const list = document.getElementById('usersList');
       const q = (document.getElementById('searchUsers').value || '').toLowerCase().trim();
       let users = allUsers.slice();
-      if (q) users = users.filter(u =>
-        (u.fullname || '').toLowerCase().includes(q) ||
-        (u.phone || '').toLowerCase().includes(q) ||
-        (u.id || '').toLowerCase().includes(q)
-      );
-      if (!users.length) {
-        list.innerHTML = '<div class="empty"><i class="fas fa-users-slash"></i> No users found.</div>';
-        return;
-      }
+      if (q) users = users.filter(u => (u.fullname || '').toLowerCase().includes(q) || (u.phone || '').includes(q) || (u.id || '').includes(q));
+      
+      if (!users.length) { list.innerHTML = '<div class="empty"><i class="fas fa-users-slash"></i> No users found.</div>'; return; }
+
       list.innerHTML = users.map(u => `
-        <div class="user" data-id="${esc(u.id)}">
+        <div class="user">
           <div class="u-avatar">${esc(initials(u.fullname))}</div>
           <div class="u-info">
             <h3>${esc(u.fullname || 'Unnamed')} <span class="id">${esc(u.id)}</span></h3>
-            <div class="meta">
-              <span><i class="fas fa-phone"></i> ${esc(u.phone || '—')}</span>
-              <span><i class="fas fa-map-marker-alt"></i> ${esc((u.address || '—').slice(0,40))}</span>
-            </div>
+            <div class="meta"><span><i class="fas fa-phone"></i> ${esc(u.phone || '—')}</span></div>
             <div class="u-bal"><span class="lbl">Balance</span><span class="amt">${fmt(u.balance)}</span></div>
           </div>
           <div class="u-actions">
-            <button class="abtn credit" data-act="credit"><i class="fas fa-plus"></i> Credit</button>
-            <button class="abtn debit" data-act="debit"><i class="fas fa-minus"></i> Debit</button>
-            <button class="abtn pin" data-act="pin"><i class="fas fa-key"></i> PIN</button>
-            <button class="abtn code" data-act="code"><i class="fas fa-shield-keyhole"></i> Activation Code</button>
-            <button class="abtn tx" data-act="tx"><i class="fas fa-receipt"></i> Tx</button>
-            <button class="abtn del" data-act="del"><i class="fas fa-trash"></i> Delete</button>
+            <button class="abtn credit" onclick="openCreditDebit('${u.id}', 'credit')"><i class="fas fa-plus"></i> Credit</button>
+            <button class="abtn debit" onclick="openCreditDebit('${u.id}', 'debit')"><i class="fas fa-minus"></i> Debit</button>
+            <button class="abtn pin" onclick="openPinReset('${u.id}')"><i class="fas fa-key"></i> PIN</button>
+            <button class="abtn code" onclick="openActivationCode('${u.id}')"><i class="fas fa-shield-keyhole"></i> Code</button>
+            <button class="abtn tx" onclick="openTx('${u.id}')"><i class="fas fa-receipt"></i> Tx</button>
+            <button class="abtn del" onclick="confirmDelete('${u.id}')"><i class="fas fa-trash"></i> Delete</button>
           </div>
         </div>
       `).join('');
-
-      list.querySelectorAll('.user').forEach(el => {
-        const id = el.dataset.id;
-        el.querySelectorAll('.abtn').forEach(b => {
-          b.addEventListener('click', () => {
-            const u = allUsers.find(x => x.id === id);
-            if (!u) return;
-            const act = b.dataset.act;
-            if (act === 'credit') openCreditDebit(u, 'credit');
-            if (act === 'debit') openCreditDebit(u, 'debit');
-            if (act === 'pin') openPinReset(u);
-            if (act === 'code') openActivationCode(u);
-            if (act === 'tx') openTx(u);
-            if (act === 'del') confirmDelete(u);
-          });
-        });
-      });
     }
-    document.getElementById('searchUsers').addEventListener('input', renderUsers);
-    document.getElementById('refreshUsers').addEventListener('click', loadUsers);
 
-    // ===== Load Pending Withdrawals =====
     async function loadPending() {
       const list = document.getElementById('pendingList');
       list.innerHTML = '<div class="loading"><div class="spinner"></div> Loading pending requests…</div>';
       try {
-        // We fetch all users, then filter for pending withdrawals
         const data = await api('/api/admin/users');
         allUsers = data.users || [];
         
         pendingWithdrawals = [];
         allUsers.forEach(u => {
           (u.transactions || []).forEach(t => {
-            if (t.type === 'withdrawal' && t.status === 'processing') {
-              pendingWithdrawals.push({ ...t, user: u });
-            }
+            if (t.type === 'withdrawal' && t.status === 'processing') pendingWithdrawals.push({ ...t, user: u });
           });
         });
 
@@ -429,10 +331,8 @@
         list.innerHTML = '<div class="empty"><i class="fas fa-circle-exclamation"></i> ' + esc(err.message) + '</div>';
       }
     }
-    document.getElementById('refreshPending').addEventListener('click', loadPending);
 
-    // Approve/Decline Logic
-    window.processWithdrawal = async function(txId, userId, amount, action) {
+    async function processWithdrawal(txId, userId, amount, action) {
       if (!confirm(`Are you sure you want to ${action} this withdrawal of ${fmt(amount)}?`)) return;
       try {
         const res = await fetch('/api/admin/process-withdrawal', {
@@ -442,202 +342,145 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Failed to process');
-
         toast(action === 'approve' ? 'Withdrawal Approved ✅' : 'Withdrawal Declined & Reversed ❌', action === 'approve' ? 'ok' : 'err');
         loadPending();
-      } catch (err) {
-        toast(err.message, 'err');
-      }
-    };
+      } catch (err) { toast(err.message, 'err'); }
+    }
 
-    // ===== Modal Helpers =====
-    const overlay = document.getElementById('actionOverlay');
-    document.getElementById('closeAction').addEventListener('click', () => overlay.classList.remove('show'));
-    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
-
+    // Modals
     function setAction(titleIcon, titleText, whoHtml, bodyHtml) {
       document.getElementById('actionTitle').innerHTML = '<i class="fas ' + titleIcon + '"></i> ' + titleText;
       document.getElementById('actionWho').innerHTML = whoHtml || '';
       document.getElementById('actionBody').innerHTML = bodyHtml || '';
-      const m = document.getElementById('actionMsg');
-      m.className = 'msg'; m.innerHTML = '';
-      overlay.classList.add('show');
+      document.getElementById('actionMsg').className = 'msg';
+      document.getElementById('actionOverlay').classList.add('show');
     }
 
-    // ===== Credit / Debit Modal =====
-    function openCreditDebit(user, mode) {
+    function openCreditDebit(userId, mode) {
+      const u = allUsers.find(x => x.id === userId);
       const isCredit = mode === 'credit';
       setAction(isCredit ? 'fa-plus-circle' : 'fa-minus-circle', isCredit ? 'Credit User' : 'Debit User',
-        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone) + ' · Balance: <strong>' + fmt(user.balance) + '</strong>',
-        `<div class="field"><label>Amount (₦)</label><input type="number" id="amt" min="1" step="1" placeholder="e.g. 50000"></div>
-         <div class="field"><label>Description</label><input type="text" id="desc" value="${isCredit ? 'Manual credit by admin' : 'Manual debit by admin'}" maxlength="120"></div>
-         <button class="btn ${isCredit ? '' : 'red'}" id="doBtn"><i class="fas fa-${isCredit ? 'plus' : 'minus'}"></i> ${isCredit ? 'Credit' : 'Debit'}</button>`
+        '<strong>' + esc(u.fullname) + '</strong><br>Balance: ' + fmt(u.balance),
+        `<div class="field"><label>Amount (₦)</label><input type="number" id="amt" min="1"></div>
+         <button class="btn ${isCredit ? '' : 'red'}" id="doBtn" onclick="doCreditDebit('${u.id}', '${mode}')"><i class="fas fa-${isCredit ? 'plus' : 'minus'}"></i> ${isCredit ? 'Credit' : 'Debit'}</button>`
       );
-      document.getElementById('doBtn').addEventListener('click', async () => {
-        const amt = Number(document.getElementById('amt').value);
-        const desc = document.getElementById('desc').value.trim();
-        const msgEl = document.getElementById('actionMsg');
-        if (!amt || amt <= 0) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Enter a valid amount.'; return; }
-        const btn = document.getElementById('doBtn');
-        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing…';
-        try {
-          const data = await api('/api/admin/' + (isCredit ? 'credit' : 'debit'), {
-            method: 'POST', body: JSON.stringify({ userId: user.id, amount: amt, description: desc })
-          });
-          msgEl.className = 'msg success';
-          msgEl.innerHTML = '<i class="fas fa-check-circle"></i> New balance: ' + fmt(data.balance);
-          toast((isCredit ? 'Credited ' : 'Debited ') + fmt(amt), 'ok');
-          setTimeout(() => { overlay.classList.remove('show'); loadUsers(); }, 1000);
-        } catch (err) {
-          msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
-          btn.disabled = false; btn.innerHTML = '<i class="fas fa-' + (isCredit ? 'plus' : 'minus') + '"></i> ' + (isCredit ? 'Credit' : 'Debit');
-        }
-      });
     }
 
-    // ===== Generate Activation Code =====
-    async function openActivationCode(user) {
-      setAction('fa-shield-keyhole', 'Generate Activation Code',
-        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone),
-        '<div style="text-align:center;padding:1.5rem 0;"><i class="fas fa-spinner fa-spin" style="font-size:2rem;color:#1e6f5c;margin-bottom:1rem"></i><p style="font-size:.9rem;color:#4c6e84">Saving secure code to database...</p></div>'
-      );
+    async function doCreditDebit(userId, mode) {
+      const amt = Number(document.getElementById('amt').value);
+      const msgEl = document.getElementById('actionMsg');
+      if (!amt || amt <= 0) return msgEl.className = 'msg error', msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Enter valid amount.';
+      
+      const btn = document.getElementById('doBtn');
+      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing…';
       
       try {
-        const res = await fetch('/api/admin/generate-code', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
-          body: JSON.stringify({ userId: user.id })
+        const data = await api('/api/admin/' + mode, {
+          method: 'POST', body: JSON.stringify({ userId, amount: amt, description: mode + ' by admin' })
         });
-        const data = await res.json();
-        
-        if (!res.ok) throw new Error(data.error || 'Failed to generate code');
+        msgEl.className = 'msg success';
+        msgEl.innerHTML = '<i class="fas fa-check-circle"></i> Done. New balance: ' + fmt(data.balance);
+        toast('Updated successfully', 'ok');
+        setTimeout(() => { document.getElementById('actionOverlay').classList.remove('show'); loadUsers(); }, 1000);
+      } catch (err) {
+        msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
+        btn.disabled = false; btn.innerHTML = 'Retry';
+      }
+    }
 
-        setAction('fa-shield-keyhole', 'Activation Code Generated',
-          '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone),
-          `<p style="font-size:.85rem;color:#4c6e84;margin-bottom:1rem">Share this code with the user so they can enter it on the withdrawal page.</p>
+    function openActivationCode(userId) {
+      const u = allUsers.find(x => x.id === userId);
+      setAction('fa-shield-keyhole', 'Generate Activation Code',
+        '<strong>' + esc(u.fullname) + '</strong><br>Phone: ' + esc(u.phone),
+        `<div style="text-align:center;padding:2rem 0;" id="codeLoader"><i class="fas fa-spinner fa-spin" style="font-size:2rem;color:#1e6f5c;"></i><p style="font-size:.9rem;color:#4c6e84;margin-top:1rem">Saving secure code to database...</p></div>
+         <div id="codeResult" style="display:none;">
            <div style="background:#f0f7ff;border:2px dashed #1e6f5c;border-radius:16px;padding:1.5rem;text-align:center;margin-bottom:1rem">
-              <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:#1e6f5c;font-weight:800;margin-bottom:.5rem">Activation Code</div>
-              <div style="font-size:2.2rem;font-weight:900;color:#0b2b44;letter-spacing:.2em">${data.code}</div>
+              <div style="font-size:.75rem;text-transform:uppercase;color:#1e6f5c;font-weight:800;margin-bottom:.5rem">Activation Code</div>
+              <div style="font-size:2.2rem;font-weight:900;color:#0b2b44;letter-spacing:.2em" id="theCode"></div>
            </div>
-           <button class="btn" onclick="navigator.clipboard.writeText('${data.code}'); this.innerHTML='<i class=\'fas fa-check\'></i> Copied!'"><i class="fas fa-copy"></i> Copy Code</button>`
-        );
-      } catch (err) {
-        setAction('fa-exclamation-triangle', 'Error',
-          '<strong>' + esc(user.fullname) + '</strong>',
-          `<p style="color:#b3261e;font-size:.9rem;text-align:center">${esc(err.message)}</p>`
-        );
-      }
+           <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('theCode').innerText); this.innerHTML='<i class=\\'fas fa-check\\'></i> Copied!'"><i class="fas fa-copy"></i> Copy Code</button>
+         </div>`
+      );
+
+      fetch('/api/admin/generate-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+        body: JSON.stringify({ userId })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) throw new Error(data.error);
+        document.getElementById('codeLoader').style.display = 'none';
+        document.getElementById('codeResult').style.display = 'block';
+        document.getElementById('theCode').innerText = data.code;
+        loadUsers(); // Refresh to show the new saved code
+      })
+      .catch(err => {
+        document.getElementById('codeLoader').innerHTML = '<p style="color:#b3261e">' + esc(err.message) + '</p>';
+      });
     }
 
-    // ===== PIN Reset =====
-    function openPinReset(user) {
+    function openPinReset(userId) {
+      const u = allUsers.find(x => x.id === userId);
       setAction('fa-key', 'Change User PIN',
-        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Phone: ' + esc(user.phone),
-        `<div class="field"><label>New 6-digit PIN</label><input type="password" id="newPin" inputmode="numeric" maxlength="6" placeholder="••••••"></div>
-         <div class="field"><label>Confirm New PIN</label><input type="password" id="newPin2" inputmode="numeric" maxlength="6" placeholder="••••••"></div>
-         <button class="btn" id="doBtn"><i class="fas fa-key"></i> Update PIN</button>`
-      );
-      document.getElementById('newPin').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0,6));
-      document.getElementById('newPin2').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0,6));
-      document.getElementById('doBtn').addEventListener('click', async () => {
-        const p1 = document.getElementById('newPin').value;
-        const p2 = document.getElementById('newPin2').value;
-        const msgEl = document.getElementById('actionMsg');
-        if (!/^\d{6}$/.test(p1)) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> PIN must be 6 digits.'; return; }
-        if (p1 !== p2) { msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> PINs do not match.'; return; }
-        const btn = document.getElementById('doBtn');
-        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating…';
-        try {
-          await api('/api/admin/reset-pin', { method: 'POST', body: JSON.stringify({ userId: user.id, pin: p1 }) });
-          msgEl.className = 'msg success'; msgEl.innerHTML = '<i class="fas fa-check-circle"></i> PIN updated successfully.';
-          toast('PIN updated', 'ok');
-          setTimeout(() => overlay.classList.remove('show'), 900);
-        } catch (err) {
-          msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
-          btn.disabled = false; btn.innerHTML = '<i class="fas fa-key"></i> Update PIN';
-        }
-      });
-    }
-
-    // ===== Transactions Modal =====
-    function openTx(user) {
-      setAction('fa-receipt', 'User Transactions',
-        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Balance: <strong>' + fmt(user.balance) + '</strong>',
-        '<div style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem">' +
-        ((user.transactions || []).length ? user.transactions.map(t => {
-          const isCredit = ['credit','deposit','monthly'].includes(t.type);
-          return `<div style="display:flex;justify-content:space-between;gap:.6rem;background:#f9fcff;border:1px solid #e3eef5;border-radius:12px;padding:.6rem .8rem;font-size:.8rem">
-            <div style="flex:1;min-width:0">
-              <strong style="display:block;color:#0b2b44;font-size:.82rem">${esc(isCredit ? (t.type === 'monthly' ? 'Monthly Support' : 'Credit') : 'Withdrawal')}</strong>
-              <small style="color:#8aa4b8;font-size:.7rem">${esc(t.description || t.bankName || '—')} · ${esc(dateFmt(t.createdAt))} · <span style="text-transform:capitalize">${esc(t.status)}</span></small>
-            </div>
-            <div style="text-align:right;font-weight:800;white-space:nowrap;color:${isCredit ? '#137333' : '#b3261e'}">${isCredit ? '+' : '−'}${fmt(t.amount)}</div>
-          </div>`;
-        }).join('') : '<div class="empty"><i class="fas fa-receipt"></i> No transactions.</div>') + '</div>'
+        '<strong>' + esc(u.fullname) + '</strong>',
+        `<div class="field"><label>New 6-digit PIN</label><input type="password" id="newPin" maxlength="6"></div>
+         <button class="btn" id="doBtn" onclick="doPinReset('${u.id}')"><i class="fas fa-key"></i> Update PIN</button>`
       );
     }
 
-    // ===== Delete User =====
-    function confirmDelete(user) {
-      setAction('fa-trash', 'Delete User',
-        '<strong>' + esc(user.fullname) + '</strong> · ' + esc(user.id) + '<br>Balance: <strong>' + fmt(user.balance) + '</strong>',
-        `<p style="font-size:.85rem;color:#b3261e;background:#fdecea;border:1px solid #f5c6c2;border-radius:12px;padding:.7rem .9rem;margin-bottom:1rem"><i class="fas fa-triangle-exclamation"></i> This action is permanent.</p>
-         <button class="btn red" id="doBtn"><i class="fas fa-trash"></i> Delete User</button>`
-      );
-      document.getElementById('doBtn').addEventListener('click', async () => {
-        const btn = document.getElementById('doBtn');
-        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting…';
-        try {
-          await api('/api/admin/delete-user', { method: 'POST', body: JSON.stringify({ userId: user.id }) });
-          toast('User deleted', 'ok'); overlay.classList.remove('show'); loadUsers();
-        } catch (err) {
-          const msgEl = document.getElementById('actionMsg');
-          msgEl.className = 'msg error'; msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + esc(err.message);
-          btn.disabled = false; btn.innerHTML = '<i class="fas fa-trash"></i> Delete User';
-        }
-      });
-    }
-
-    // ===== Bulk Credit =====
-    document.getElementById('bulkCreditBtn').addEventListener('click', async () => {
-      const amt = Number(document.getElementById('bulkAmount').value);
-      const desc = document.getElementById('bulkDesc').value.trim();
-      if (!amt || amt <= 0) return toast('Enter a valid amount', 'err');
-      if (!confirm('Credit ' + fmt(amt) + ' to ALL users?')) return;
-      const btn = document.getElementById('bulkCreditBtn');
-      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    async function doPinReset(userId) {
+      const pin = document.getElementById('newPin').value;
+      const msgEl = document.getElementById('actionMsg');
+      if (!/^\d{6}$/.test(pin)) return msgEl.className = 'msg error', msgEl.innerHTML = 'PIN must be 6 digits.';
+      
+      const btn = document.getElementById('doBtn');
+      btn.disabled = true; btn.innerHTML = 'Updating...';
       try {
-        const data = await api('/api/admin/bulk-credit', { method: 'POST', body: JSON.stringify({ amount: amt, description: desc }) });
-        toast('Credited ' + fmt(amt) + ' to ' + data.count + ' users', 'ok');
+        await api('/api/admin/reset-pin', { method: 'POST', body: JSON.stringify({ userId, pin }) });
+        msgEl.className = 'msg success'; msgEl.innerHTML = 'PIN updated successfully.';
+        setTimeout(() => document.getElementById('actionOverlay').classList.remove('show'), 1000);
+      } catch (err) {
+        msgEl.className = 'msg error'; msgEl.innerHTML = esc(err.message);
+        btn.disabled = false; btn.innerHTML = 'Retry';
+      }
+    }
+
+    function openTx(userId) {
+      const u = allUsers.find(x => x.id === userId);
+      const txHtml = (u.transactions || []).length ? u.transactions.map(t => {
+        const isCredit = ['credit','deposit','monthly'].includes(t.type);
+        return `<div style="display:flex;justify-content:space-between;padding:.6rem;border-bottom:1px solid #eee;font-size:.8rem">
+          <div><strong>${esc(isCredit ? 'Credit' : 'Debit')}</strong><br><small>${esc(t.description || t.bankName || '—')}</small></div>
+          <div style="color:${isCredit ? '#137333' : '#b3261e'};font-weight:800">${isCredit ? '+' : '−'}${fmt(t.amount)}</div>
+        </div>`;
+      }).join('') : '<p style="text-align:center;padding:1rem;color:#888">No transactions yet.</p>';
+      
+      setAction('fa-receipt', 'User Transactions', '<strong>' + esc(u.fullname) + '</strong>', `<div style="max-height:300px;overflow-y:auto">${txHtml}</div>`);
+    }
+
+    function confirmDelete(userId) {
+      const u = allUsers.find(x => x.id === userId);
+      setAction('fa-trash', 'Delete User', '<strong>' + esc(u.fullname) + '</strong>',
+        `<p style="color:#b3261e;margin-bottom:1rem">This cannot be undone.</p>
+         <button class="btn red" id="doBtn" onclick="doDelete('${u.id}')"><i class="fas fa-trash"></i> Delete User</button>`
+      );
+    }
+
+    async function doDelete(userId) {
+      const btn = document.getElementById('doBtn');
+      btn.disabled = true; btn.innerHTML = 'Deleting...';
+      try {
+        await api('/api/admin/delete-user', { method: 'POST', body: JSON.stringify({ userId }) });
+        document.getElementById('actionOverlay').classList.remove('show');
+        toast('User deleted', 'ok');
         loadUsers();
       } catch (err) {
-        toast(err.message, 'err');
-      } finally {
-        btn.disabled = false; btn.innerHTML = '<i class="fas fa-users"></i> Credit All';
+        alert(err.message);
+        btn.disabled = false; btn.innerHTML = 'Retry';
       }
-    });
+    }
 
-    // ===== Single Credit =====
-    document.getElementById('singleCreditBtn').addEventListener('click', async () => {
-      const idRaw = document.getElementById('singleCreditId').value.trim();
-      const amt = Number(document.getElementById('singleCreditAmount').value);
-      if (!idRaw || !amt) return toast('Fill all fields', 'err');
-      const btn = document.getElementById('singleCreditBtn');
-      btn.disabled = true;
-      try {
-        const data = await api('/api/admin/credit-by-identifier', { method: 'POST', body: JSON.stringify({ identifier: idRaw, amount: amt, description: 'Manual credit by admin' }) });
-        toast('Credited ' + fmt(amt) + ' to ' + data.user.fullname, 'ok');
-        document.getElementById('singleCreditId').value = '';
-        document.getElementById('singleCreditAmount').value = '';
-        loadUsers();
-      } catch (err) {
-        toast(err.message, 'err');
-      } finally {
-        btn.disabled = false; btn.innerHTML = '<i class="fas fa-plus"></i> Credit';
-      }
-    });
-
-    // ===== Init =====
     loadUsers();
   </script>
 </body>
