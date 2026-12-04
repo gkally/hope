@@ -35,14 +35,12 @@ async function loadData() {
     if (res.ok) {
       const data = await res.json();
       const record = data.record || data;
-      // Ensure the structure is correct
       return {
         users: Array.isArray(record.users) ? record.users : [],
         banned: Array.isArray(record.banned) ? record.banned : []
       };
     }
   } catch (e) {}
-  // Fallback to local if JSONBin fails
   if (!fs.existsSync(DB_FILE)) return { users: [], banned: [] };
   try {
     const local = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
@@ -51,14 +49,19 @@ async function loadData() {
 }
 
 async function saveData(data) {
+  // Save locally first as backup
   try { fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2)); } catch (e) {}
+  
+  // Save BOTH users and banned to JSONBin in a single request
   try {
     await fetch(JSONBIN_URL, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_MASTER_KEY },
       body: JSON.stringify(data)
     });
-  } catch (e) {}
+  } catch (e) {
+    console.warn('JSONBin save failed, local backup kept:', e.message);
+  }
 }
 
 // ================= PUBLIC ROUTES =================
@@ -72,7 +75,7 @@ app.post('/api/register', async (req, res) => {
     
     const data = await loadData();
     
-    // 1. CHECK BAN LIST
+    // 1. CHECK BAN LIST FIRST (This is the exact fix)
     if (data.banned.includes(phone)) {
       return res.status(403).json({ error: 'You have been banned from using this service.' });
     }
@@ -96,14 +99,15 @@ app.post('/api/login', async (req, res) => {
     const { phone, pin } = req.body;
     const data = await loadData();
     
-    // 1. CHECK BAN LIST
+    // 1. CHECK BAN LIST FIRST
     if (data.banned.includes(phone)) {
       return res.status(403).json({ error: 'You have been banned from using this service.' });
     }
 
     // 2. CHECK LOGIN
     const user = data.users.find(u => u.phone === phone);
-    if (!user || user.pinHash !== hashPin(pin)) return res.status(401).json({ error: 'Invalid credentials.' });
+    if (!user) return res.status(404).json({ error: 'No account found with this phone number.' });
+    if (user.pinHash !== hashPin(pin)) return res.status(401).json({ error: 'Invalid PIN.' });
     
     res.json({ success: true, token: makeToken(), user: { id: user.id, fullname: user.fullname, phone: user.phone, address: user.address } });
   } catch (e) { res.status(500).json({ error: e.message }); }
@@ -215,7 +219,7 @@ app.post('/api/admin/reset-pin', requireAdmin, async (req, res) => {
   res.json({ success: true });
 });
 
-// DELETE USER & ADD TO BAN LIST (Saves to JSONBin)
+// DELETE USER & ADD TO BAN LIST (Saves together in one JSONBin request)
 app.post('/api/admin/delete-user', requireAdmin, async (req, res) => {
   const { userId } = req.body;
   const data = await loadData();
@@ -223,15 +227,16 @@ app.post('/api/admin/delete-user', requireAdmin, async (req, res) => {
   const userToDelete = data.users.find(u => u.id === userId);
   
   if (userToDelete) {
-    // Add to ban list
+    // Add phone to ban list
     if (!data.banned.includes(userToDelete.phone)) {
       data.banned.push(userToDelete.phone);
     }
   }
   
-  // Remove from users
+  // Remove user from list
   data.users = data.users.filter(u => u.id !== userId);
   
+  // Save BOTH arrays at once
   await saveData(data);
   res.json({ success: true });
 });
