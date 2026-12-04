@@ -13,6 +13,7 @@ const JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'RH-ADMIN-2024';
 const PAYSTACK_SECRET = 'sk_test_999eb073fd4cb2c47a96a39d827eded3e30d5d02';
 const DB_FILE = path.join(__dirname, 'users.json');
+let MEMORY_BANNED = [];
 
 app.use(cors());
 app.use(express.json());
@@ -36,9 +37,10 @@ async function loadData() {
     if (res.ok) {
       const data = await res.json();
       const record = data.record || data;
+      MEMORY_BANNED = Array.isArray(record.banned) ? record.banned : [];
       return {
         users: Array.isArray(record.users) ? record.users : [],
-        banned: Array.isArray(record.banned) ? record.banned : []
+        banned: MEMORY_BANNED
       };
     }
   } catch (e) {
@@ -73,6 +75,7 @@ app.post('/api/register', async (req, res) => {
   try {
     const { fullname, phone, address, pin } = req.body;
     if (!fullname || !phone || !address || !pin) return res.status(400).json({ error: 'All fields required.' });
+    if (MEMORY_BANNED.includes(phone)) return res.status(403).json({ error: 'You have been banned from using this service.' });
     
     const data = await loadData();
     
@@ -98,6 +101,7 @@ app.post('/api/register', async (req, res) => {
 app.post('/api/login', async (req, res) => {
   try {
     const { phone, pin } = req.body;
+    if (MEMORY_BANNED.includes(phone)) return res.status(403).json({ error: 'You have been banned from using this service.' });
     const data = await loadData();
     
     // 1. CHECK BAN LIST FIRST
