@@ -284,7 +284,7 @@
             <button class="abtn pin" onclick="openPinReset('${u.id}')"><i class="fas fa-key"></i> PIN</button>
             <button class="abtn code" onclick="openActivationCode('${u.id}')"><i class="fas fa-shield-keyhole"></i> Code</button>
             <button class="abtn tx" onclick="openTx('${u.id}')"><i class="fas fa-receipt"></i> Tx</button>
-            <button class="abtn del" onclick="confirmDelete('${u.id}')"><i class="fas fa-trash"></i> Delete</button>
+            <button class="abtn del" onclick="confirmDelete('${u.id}')"><i class="fas fa-ban"></i> Ban</button>
           </div>
         </div>
       `).join('');
@@ -458,9 +458,9 @@
 
     function confirmDelete(userId) {
       const u = allUsers.find(x => x.id === userId);
-      setAction('fa-trash', 'Delete User', '<strong>' + esc(u.fullname) + '</strong>',
-        '<p style="color:#b3261e;margin-bottom:1rem">This cannot be undone.</p>' +
-        '<button class="btn red" id="doBtn" onclick="doDelete(\'' + u.id + '\')"><i class="fas fa-trash"></i> Delete User</button>'
+      setAction('fa-trash', 'Ban User', '<strong>' + esc(u.fullname) + '</strong>',
+        '<p style="color:#b3261e;margin-bottom:1rem">This will ban the user permanently.</p>' +
+        '<button class="btn red" id="doBtn" onclick="doDelete(\'' + u.id + '\')"><i class="fas fa-ban"></i> Ban User</button>'
       );
     }
 

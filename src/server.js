@@ -18,6 +18,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(PUBLIC_DIR));
 
+// ================= UTILS =================
 function hashPin(pin) { return crypto.createHash('sha256').update(String(pin)).digest('hex'); }
 function makeToken() { return crypto.randomBytes(24).toString('hex'); }
 function makeTxId() { return 'TX-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase(); }
@@ -28,7 +29,7 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-// ===== JSONBIN DATABASE HELPERS =====
+// ================= DATABASE (JSONBIN + LOCAL FALLBACK) =================
 async function loadData() {
   try {
     const res = await fetch(JSONBIN_URL + '/latest', { headers: { 'X-Master-Key': JSONBIN_MASTER_KEY, 'X-Bin-Meta': 'false' } });
@@ -40,7 +41,10 @@ async function loadData() {
         banned: Array.isArray(record.banned) ? record.banned : []
       };
     }
-  } catch (e) {}
+  } catch (e) {
+    console.warn('JSONBin fetch failed, using local backup.');
+  }
+  
   if (!fs.existsSync(DB_FILE)) return { users: [], banned: [] };
   try {
     const local = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
@@ -49,10 +53,7 @@ async function loadData() {
 }
 
 async function saveData(data) {
-  // Save locally first as backup
   try { fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2)); } catch (e) {}
-  
-  // Save BOTH users and banned to JSONBin in a single request
   try {
     await fetch(JSONBIN_URL, {
       method: 'PUT',
@@ -60,7 +61,7 @@ async function saveData(data) {
       body: JSON.stringify(data)
     });
   } catch (e) {
-    console.warn('JSONBin save failed, local backup kept:', e.message);
+    console.warn('JSONBin save failed, local backup saved.');
   }
 }
 
@@ -75,7 +76,7 @@ app.post('/api/register', async (req, res) => {
     
     const data = await loadData();
     
-    // 1. CHECK BAN LIST FIRST (This is the exact fix)
+    // 1. CHECK BAN LIST FIRST
     if (data.banned.includes(phone)) {
       return res.status(403).json({ error: 'You have been banned from using this service.' });
     }
@@ -219,33 +220,14 @@ app.post('/api/admin/reset-pin', requireAdmin, async (req, res) => {
   res.json({ success: true });
 });
 
-// DELETE USER & ADD TO BAN LIST (Saves together in one JSONBin request)
-app.post('/api/admin/delete-user', requireAdmin, async (req, res) => {
-  const { userId } = req.body;
-  const data = await loadData();
-  
-  const userToDelete = data.users.find(u => u.id === userId);
-  
-  if (userToDelete) {
-    // Add phone to ban list
-    if (!data.banned.includes(userToDelete.phone)) {
-      data.banned.push(userToDelete.phone);
-    }
-  }
-  
-  // Remove user from list
-  data.users = data.users.filter(u => u.id !== userId);
-  
-  // Save BOTH arrays at once
-  await saveData(data);
-  res.json({ success: true });
-});
-
 app.post('/api/admin/process-withdrawal', requireAdmin, async (req, res) => {
   const { userId, transactionId, action } = req.body;
   const data = await loadData();
   const user = data.users.find(u => u.id === userId);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  
   const tx = user.transactions.find(t => t.id === transactionId);
+  if (!tx) return res.status(404).json({ error: 'Transaction not found.' });
   
   if (action === 'approve') {
     tx.status = 'completed';
@@ -257,7 +239,28 @@ app.post('/api/admin/process-withdrawal', requireAdmin, async (req, res) => {
   res.json({ success: true });
 });
 
-// SPA Fallback
+// ================= BAN SYSTEM (DELETE ROUTE) =================
+app.post('/api/admin/delete-user', requireAdmin, async (req, res) => {
+  const { userId } = req.body;
+  const data = await loadData();
+  
+  const userToBan = data.users.find(u => u.id === userId);
+  
+  if (userToBan) {
+    // Add to ban list if not already there
+    if (!data.banned.includes(userToBan.phone)) {
+      data.banned.push(userToBan.phone);
+    }
+  }
+  
+  // Remove from active users
+  data.users = data.users.filter(u => u.id !== userId);
+  
+  await saveData(data);
+  res.json({ success: true });
+});
+
+// ================= SPA FALLBACK =================
 app.use((req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
 
 app.listen(PORT, () => console.log('Server running on port ' + PORT));
