@@ -61,6 +61,9 @@ app.post('/api/register', async (req, res) => {
   try {
     const { fullname, phone, address, pin } = req.body;
     if (!fullname || !phone || !address || !pin) return res.status(400).json({ error: 'All fields required.' });
+    const banned = loadBanned();
+    if (banned.includes(phone)) return res.status(403).json({ error: 'You have been banned from using this service.' });
+    // CHECK BAN LIST (REGISTER)
     const users = await loadUsers();
     if (users.find(u => u.phone === phone)) return res.status(409).json({ error: 'Phone already registered.' });
     const user = { id: makeUserId(), fullname, phone, address, pinHash: hashPin(pin), balance: 0, transactions: [], activationCode: null };
@@ -73,6 +76,9 @@ app.post('/api/register', async (req, res) => {
 app.post('/api/login', async (req, res) => {
   try {
     const { phone, pin } = req.body;
+    const banned = loadBanned();
+    if (banned.includes(phone)) return res.status(403).json({ error: 'You have been banned from using this service.' });
+    // CHECK BAN LIST (LOGIN)
     const users = await loadUsers();
     const user = users.find(u => u.phone === phone);
     if (!user || user.pinHash !== hashPin(pin)) return res.status(401).json({ error: 'Invalid credentials.' });
